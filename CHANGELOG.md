@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0 — 2026-11-29
+
+- 增加明确请求路由的标准配置与维护说明，区分路由接受、宿主业务入队和最终结果；路由、冲突和执行预算继续由 SDK 管理。
+- 准确兼容矩阵增加 js-superagent `0.16.0-alpha.0` 的 schema 14/15/16，与 js-longrun `0.2.0-alpha.6` 使用同一标准绑定；未知版本和 schema 17 继续拒绝。
+- 补充独立消费者的路由能力拒绝、单次接单、重放去重和 schema 16 知识同步验证。离线兼容验收、组件发布与项目部署分别记录，升级技能不自动替换运行组件或改变业务周期。
+- 同一干净两包消费者的 Node 24 与最低 Node 22.13 完整检查均为 60/60、无跳过；归档身份和验证边界见 [兼容记录](docs/compatibility-0.16.md)。
+
 ## 0.8.7 — 2026-11-29 (candidate)
 
 - Add exact js-superagent 0.15.0-alpha.23 layout compatibility, preserving all earlier mappings and rejecting unknown alpha.24. Pair it with the unchanged js-longrun 0.2.0-alpha.5.
