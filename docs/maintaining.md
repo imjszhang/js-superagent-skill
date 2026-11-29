@@ -101,4 +101,4 @@ README 和 docs 是仓库说明，不随技能安装。仅修改这些文件时�
 
 当前候选已完成旧开发依赖及干净 alpha.23 包的准确组合验收，下一步由 CI 安装正式 registry 包。该版本记录不宣称包已发布或原通知已实网恢复；原请求恢复保留既有授权边界、失败历史及每次平台回执，不重跑宿主业务。
 
-候选旧基线检查（2026-11-29）：Node 22.13 下 `npm run check` 共 59 项，56 通过、3 项候选专用测试跳过、0 失败；技能结构校验通过。干净 alpha.23 / longrun alpha.5 的 skill Node 22.13 组合 **59/59**、独立 Collector Node 24 组合 **164/164**，均无跳过，标准绑定与实际 SDK peer 一致。来源、归档哈希及验证边界见 [alpha.23 候选记录](compatibility-alpha23.md)；正式 registry 与目标部署仍待验收。
+候选旧基线检查（2026-11-29）：Node 22.13 下 `npm run check` 共 59 项，56 通过、3 项候选专用测试跳过、0 失败；技能结构校验通过。干净 alpha.23 / longrun alpha.5 的 skill Node 22.13 组合 **59/59**、独立 downstream host consumer Node 24 组合 **164/164**，均无跳过，标准绑定与实际 SDK peer 一致。来源、归档哈希及验证边界见 [alpha.23 候选记录](compatibility-alpha23.md)；正式 registry 与目标部署仍待验收。

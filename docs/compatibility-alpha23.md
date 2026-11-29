@@ -1,6 +1,6 @@
 # Skill 0.8.7 / Superagent alpha.23 candidate verification
 
-Verified on 2026-11-29 with the skill suite on Node.js 22.13.0 and a separate Collector consumer suite on Node.js 24.22.1. The SDK was packed from clean commit [`79301d154f65609d901546469b7920b2a275d019`](https://github.com/imjszhang/js-superagent/commit/79301d154f65609d901546469b7920b2a275d019), submitted in [SDK PR #31](https://github.com/imjszhang/js-superagent/pull/31). These are candidate results; exact registry publication, published-package CI, deployment and real notification recovery remain separate acceptance stages.
+Verified on 2026-11-29 with the skill suite on Node.js 22.13.0 and a separate downstream host consumer suite on Node.js 24.22.1. The SDK was packed from clean commit [`79301d154f65609d901546469b7920b2a275d019`](https://github.com/imjszhang/js-superagent/commit/79301d154f65609d901546469b7920b2a275d019), submitted in [SDK PR #31](https://github.com/imjszhang/js-superagent/pull/31). These are candidate results; exact registry publication, published-package CI, deployment and real notification recovery remain separate acceptance stages.
 
 ## Scope and artifact identity
 
@@ -22,12 +22,12 @@ The exact compatibility matrix adds alpha.23, preserves earlier mappings and rej
 
 - Old development baseline on Node.js 22.13.0: **59 tests, 56 passed, 3 candidate-only skips, 0 failed**.
 - Clean alpha.23 / longrun alpha.5 consumer on Node.js 22.13.0: skill **59/59**, no skips, failures or cancellations.
-- Separate Collector consumer on Node.js 24.22.1: **164/164**, no skips, failures or cancellations. This is downstream integration evidence; the generic skill tests do not import Collector business code.
+- Separate downstream host consumer on Node.js 24.22.1: **164/164**, no skips, failures or cancellations. This is an independent host integration suite, not a skill test or a synthetic fixture within the skill. The generic skill tests do not import that host's business code.
 - Standard component binding was used. The SDK selected by the skill and the peer resolved from the actual longrun package were the same SDK installation. No compatibility override or handwritten binding was used.
 - The SDK candidate recorded focused checks **30/30**, minimum-Node compaction checks **14/14**, core and SQLite checks **154/154 each**, release/docs checks **5/5**, and a clean-package check. Its full local suite was not repeated for this candidate; official SDK CI is a separate gate.
 - Skill structure validation and `git diff --check` passed. The subsequent evidence update changes repository documentation only; the 23 installable files remain frozen.
 
-The consumer verification used isolated state and bindings and performed no production actions. It does not establish successful delivery of either original notification, video summary generation, Flomo delivery or any new collection batch.
+The consumer verification used isolated state and bindings and performed no production actions. It does not establish successful host business actions or real channel delivery.
 
 Reproduce the skill candidate suite after installing both exact packages into a clean consumer:
 
@@ -41,4 +41,4 @@ node --test --test-concurrency=1 test/*.test.mjs
 
 Keep publication pending until the exact SDK is released and verified. Skill CI deliberately installs alpha.23 and longrun alpha.5 from the registry; do not replace an unavailable version or relax the matrix to make CI pass. Updating this skill alone does not upgrade a deployed SDK or change a consumer's business interval.
 
-After an authorized standard deployment, check service health and preserved state independently. Any recovery must target the original failed notification within the existing authorization, retain its attempt history and verify the platform receipt. Do not rerun host collection or resend Flomo to test a notification protocol correction.
+After an authorized standard deployment, check service health and preserved state independently. Any recovery must stay within the existing authorization, retain the original event and attempt history, and verify real channel delivery separately. Do not replay host business actions to test a notification protocol correction.
