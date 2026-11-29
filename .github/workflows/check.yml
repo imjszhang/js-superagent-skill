@@ -13,10 +13,11 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run check
       - name: Install exact supported runtime candidate
-        run: npm install --prefix "$RUNNER_TEMP/js-superagent-candidate" --ignore-scripts --no-audit --no-fund --package-lock=false js-superagent@0.15.0-alpha.19
+        run: npm install --prefix "$RUNNER_TEMP/js-superagent-candidate" --ignore-scripts --no-audit --no-fund --package-lock=false js-superagent@0.15.0-alpha.20 js-longrun@0.2.0-alpha.4
       - name: Verify published runtime compatibility
         env:
           JS_SUPERAGENT_CANDIDATE_PACKAGE: ${{ runner.temp }}/js-superagent-candidate/node_modules/js-superagent
+          JS_LONGRUN_CANDIDATE_PACKAGE: ${{ runner.temp }}/js-superagent-candidate/node_modules/js-longrun
         run: npm test
       - if: startsWith(github.ref, 'refs/tags/')
         env:
