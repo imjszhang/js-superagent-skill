@@ -1,15 +1,15 @@
 # Skill 0.8.4 / Superagent alpha.20 candidate verification
 
-Verified on 2026-11-29 with Node.js 24.22.1. The runtime was packed from clean commit [`dd403580fb226f5fb8cc8db0ad7e359e2cc01309`](https://github.com/imjszhang/js-superagent/commit/dd403580fb226f5fb8cc8db0ad7e359e2cc01309). This is candidate-package evidence; registry publication, minimum-Node CI and target deployment remain separate checks.
+Verified on 2026-11-29 with Node.js 24.22.1. The runtime was packed from clean commit [`e93a813abf11f1f859f774fbe014109e1c94a980`](https://github.com/imjszhang/js-superagent/commit/e93a813abf11f1f859f774fbe014109e1c94a980). This is candidate-package evidence; registry publication, minimum-Node CI and target deployment remain separate checks.
 
 | Artifact | Identity |
 | --- | --- |
 | Runtime | `js-superagent@0.15.0-alpha.20` |
 | Companion | `js-longrun@0.2.0-alpha.4` |
 | Optional Feishu SDK | `@larksuiteoapi/node-sdk@1.76.0` |
-| Tarball SHA256 | `943369c6ef52d97c89f4633dfab8d03095a2c1efe67fde9181cf63030f469caa` |
+| Tarball SHA256 | `496b03af56e06965634bd1c4e72c36370c89f7f702f545ff982d3df924187bd1` |
 | Package manifest SHA256 | `9a8ff432c67d11081fc599c1ec4d6216d7e0fdcf29c749a3a2475f2488aa855f` |
-| Tarball integrity | `sha512-vSfIvjO64WsTul4MxusJO6xtqZQ/EtPx2MADTZqDNBn1duk7oEva748dn7QFQK176phQ/d57BGF1myzCHpSJPw==` |
+| Tarball integrity | `sha512-DlwgF3FX3L7afdVk/EVt6zCT807RKwYWiQwcSFeF5RfcBlTnNOGpUASJzR5E+iYbC8NE64gggy/RfghtMPIdMw==` |
 
 The runtime and companion packages were installed into a new temporary consumer. The skill used its normal `bindComponents`, `inspectComponents`, `resolveComponent` and `importComponent` entries; no compatibility override or hand-written binding was used. The selected runtime entry and the ESM import resolved from the actual longrun package both ended at the same consumer's `node_modules/js-superagent/src/index.mjs`.
 
