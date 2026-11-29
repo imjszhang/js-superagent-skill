@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.5 — 2026-11-29
+
+- Add exact js-superagent 0.15.0-alpha.21 layout compatibility and verify the public observer/reconciliation contract with js-longrun 0.2.0-alpha.5.
+- Keep installation inspection read-only and distinguish unobserved reconciliation capability and freshness from package presence.
+- Document periodic state reconciliation independently of business cadence, split observation/projection diagnostics, identity-safe recovery, and lost-event acceptance.
+- Preserve standard component bindings and consumer-owned business state; release this skill after the exact component packages and clean-consumer checks are verified.
+
 ## 0.8.4 — 2026-11-29
 
 - Add exact js-superagent 0.15.0-alpha.20 knowledge/schema and material-layout compatibility; unknown versions remain rejected.

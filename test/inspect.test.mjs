@@ -38,6 +38,8 @@ test('longrun inventory reads only manifests and reports configured storage with
   const before=fs.readdirSync(root,{recursive:true});const result=inspectProject(root);
   assert.equal(result.longrun.managementExport,'js-longrun/service');assert.equal(result.longrun.layoutExport,'js-longrun/layout');
   assert.equal(result.longrun.configuration.tasksDir,'automation/tasks');assert.equal(result.longrun.service,'not-observed');
+  assert.equal(result.longrun.reconciliation.capability,'not-observed');
+  assert.equal(result.longrun.reconciliation.freshness,'not-observed');
   assert.equal(result.longrun.configuration.validation,'not-validated; use the installed longrun layout resolver');
   assert.equal(fs.readFileSync(path.join(root,'longrun.config.json'),'utf8'),config);
   assert.deepEqual(fs.readdirSync(root,{recursive:true}),before);assert.ok(!JSON.stringify(result).includes('not inventory data'));
