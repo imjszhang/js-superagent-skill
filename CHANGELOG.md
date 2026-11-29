@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.4 — 2026-11-29
+
+- Add exact js-superagent 0.15.0-alpha.20 knowledge/schema and material-layout compatibility; unknown versions remain rejected.
+- Validate the candidate through the standard component resolver and binding with js-longrun 0.2.0-alpha.4, preserving the existing scheduling contract and minute intervals.
+- Keep state ownership and deployment intent unchanged: component scheduling and Codex startup fixes belong to the runtime; upgrading this skill alone does not install or enable them.
+- Point published-candidate CI at alpha.20; release this skill only after that exact runtime is available in the npm registry and candidate compatibility checks pass.
+- Record clean-candidate package identity, generic compatibility results and rollback boundaries in [the alpha.20 verification note](docs/compatibility-alpha20.md).
+
 ## 0.8.3 — 2026-11-28
 
 - Document js-longrun 0.2.0-alpha.4 minute intervals with a five-minute minimum and exclusive hour/minute fields.
