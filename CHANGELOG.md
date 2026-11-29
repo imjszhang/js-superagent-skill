@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.6 — 2026-11-29
+
+- Add exact js-superagent 0.15.0-alpha.22 layout compatibility while preserving the earlier supported layouts and rejecting unknown versions.
+- Exercise alpha.22 with js-longrun 0.2.0-alpha.5 through standard binding, public observer/reconciliation and independent consumer contracts. The runtime owns the Codex classification-session compaction fix; the skill does not implement a driver workaround.
+- Keep the 30-second reconciliation policy independent of a consumer's business interval. Publication, deployment and original-notification recovery remain separate checks.
+
 ## 0.8.5 — 2026-11-29
 
 - Add exact js-superagent 0.15.0-alpha.21 layout compatibility and verify the public observer/reconciliation contract with js-longrun 0.2.0-alpha.5.
