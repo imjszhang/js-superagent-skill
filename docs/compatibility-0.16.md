@@ -8,8 +8,8 @@ Verified on 2026-11-29 using clean package archives installed together in one te
 | --- | --- |
 | Skill | `0.9.0` |
 | SDK | `js-superagent@0.16.0-alpha.0` |
-| SDK archive source | `edfa74b524effd97898121febcbea923d28bf908` |
-| SDK archive SHA-256 | `3deb1b0fe607bec645e00fba905d8c9fd732bb6c371c7d152c0936a2aa81a950` |
+| SDK archive source | `7127adfa56b57f059dee022b59e5af72ce399b84` |
+| SDK archive SHA-256 | `1f6bd551cdf2c49cdb9959ec1252f86f32ca0cdda3062379b5b7d22f1de6a1d8` |
 | Companion | `js-longrun@0.2.0-alpha.6` |
 | longrun archive source | `5aad527a1eb3cb6c24aaae4b17f90d04e77bed47` |
 | longrun archive SHA-256 | `5f478be5e1bd7bbc4cf46bc13e961c9b2238815a1d396baaacc5415b447b6f8e` |
