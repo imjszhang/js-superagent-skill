@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.7 — 2026-11-29 (candidate)
+
+- Add exact js-superagent 0.15.0-alpha.23 layout compatibility, preserving all earlier mappings and rejecting unknown alpha.24. Pair it with the unchanged js-longrun 0.2.0-alpha.5.
+- Keep Codex protocol handling in the runtime: compaction metadata is extensible, while method/type, request identity, active scope and required consumed fields remain validated by the SDK. The skill adds no driver workaround.
+- Pin published-package CI to alpha.23; the candidate, registry publication, target deployment and real notification receipts are separate acceptance stages.
+
 ## 0.8.6 — 2026-11-29
 
 - Add exact js-superagent 0.15.0-alpha.22 layout compatibility while preserving the earlier supported layouts and rejecting unknown versions.
