@@ -36,4 +36,8 @@ test('knowledge compatibility pins package and schema together without granting 
   for (const [version, schema] of [['0.15.0-alpha.24', 15], ['0.15.0-alpha.8', 15], ['0.14.0-alpha.0', 14], [undefined, 15]]) {
     assert.throws(() => assertKnowledgeSchema(version, schema));
   }
+  for (const schema of [14, 15, 16]) assert.doesNotThrow(() => assertKnowledgeSchema('0.16.0-alpha.0', schema));
+  assert.equal(runtimeCompatibility('0.16.0-alpha.0').materials, 'check-public-capabilities');
+  assert.throws(() => assertKnowledgeSchema('0.16.0-alpha.0', 17));
+  assert.throws(() => assertKnowledgeSchema('0.16.0-alpha.1', 16));
 });
