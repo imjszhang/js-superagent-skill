@@ -1,15 +1,15 @@
 # Skill 0.8.4 / Superagent alpha.20 candidate verification
 
-Verified on 2026-11-29 with Node.js 24.22.1. The runtime was packed from clean commit [`e93a813abf11f1f859f774fbe014109e1c94a980`](https://github.com/imjszhang/js-superagent/commit/e93a813abf11f1f859f774fbe014109e1c94a980). This is candidate-package evidence; registry publication, minimum-Node CI and target deployment remain separate checks.
+Verified on 2026-11-29 with the full skill suite on Node.js 24.22.1 and focused checks on the declared minimum Node.js 22.13.0. The runtime was packed from clean commit [`308bd47fbdf4770f7f99bfc1614f9c138ea6e071`](https://github.com/imjszhang/js-superagent/commit/308bd47fbdf4770f7f99bfc1614f9c138ea6e071). This is candidate-package evidence; registry publication, published-package CI and target deployment remain separate checks.
 
 | Artifact | Identity |
 | --- | --- |
 | Runtime | `js-superagent@0.15.0-alpha.20` |
 | Companion | `js-longrun@0.2.0-alpha.4` |
 | Optional Feishu SDK | `@larksuiteoapi/node-sdk@1.76.0` |
-| Tarball SHA256 | `496b03af56e06965634bd1c4e72c36370c89f7f702f545ff982d3df924187bd1` |
+| Tarball SHA256 | `919b445911c50e448668997b7e7139bfcfd668bd46ce9ea1a107b20fb8f1cf60` |
 | Package manifest SHA256 | `9a8ff432c67d11081fc599c1ec4d6216d7e0fdcf29c749a3a2475f2488aa855f` |
-| Tarball integrity | `sha512-DlwgF3FX3L7afdVk/EVt6zCT807RKwYWiQwcSFeF5RfcBlTnNOGpUASJzR5E+iYbC8NE64gggy/RfghtMPIdMw==` |
+| Tarball integrity | `sha512-boxy2Ko1+eTUs6CzPfYdZqX+5pv75Q7m2IZh9bIO0UhW/MJD0YLcUiL3GzvuIOYfQJmOGEx04NzrvMNRx7/Esw==` |
 
 The runtime and companion packages were installed into a new temporary consumer. The skill used its normal `bindComponents`, `inspectComponents`, `resolveComponent` and `importComponent` entries; no compatibility override or hand-written binding was used. The selected runtime entry and the ESM import resolved from the actual longrun package both ended at the same consumer's `node_modules/js-superagent/src/index.mjs`.
 
@@ -17,6 +17,7 @@ The runtime and companion packages were installed into a new temporary consumer.
 
 - The full skill suite passed **59/59**, with no skips, using the candidate environment variables and `--test-concurrency=1`.
 - The new generic consumer test covers exact root/version/manifest identity, peer resolution, standard binding replacement, native service-client host references and host facts, synthetic host tick/watch collection, and a custom Harness checkpoint/reopen/resume cycle.
+- On Node.js 22.13.0, the final candidate generic component test passed **1/1**, including public imports, standard binding, actual peer resolution and custom Harness execution/resume. The runtime storage/query/afterCommit/Effects group passed **29/29** on both Node 22.13.0 and 24.22.1 after preserving returned-key prefix semantics for embedded NUL characters. The runtime now runs this minimum-Node storage group in CI; these focused local checks are not a claim that its full suite ran on Node 22.
 - Knowledge and material tests exercised the candidate's public APIs and schema 15. The exact compatibility matrix still rejects unknown versions and unsupported schemas. Historical development dependencies remain in place for the existing regression baseline.
 - An isolated alpha.19 → alpha.20 → alpha.19 → alpha.20 rehearsal used standard binding replacement and preserved project identity, queued-ticket read/write behavior, material settings and coordinator-only knowledge. No real model or channel was started.
 - `RELEASE_TAG=v0.8.4 npm run check:version`, the skill metadata validator and `git diff --check` passed.
