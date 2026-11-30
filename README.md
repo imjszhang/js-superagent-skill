@@ -22,6 +22,8 @@ A Project Agent for ongoing work.
 
 `js-superagent-skill` 帮你把这样的 Agent 接入自己的项目。你通过 Codex、Claude Code 等工具使用这个 Skill，由 Coding Agent 完成环境接入、任务设计、部署和检查；接入后的长期工作由项目后台运行。
 
+当前开发候选 **0.11.0** 增加 SDK `0.18.0-alpha.0` 的工作结果上下文与 schema 18 维护指引；发布和部署尚待各自验证。此前已发布组合与记录保留在文末。
+
 ## 让长期任务持续推进
 
 长期任务往往没有“一次做完”这回事。资料会更新，建议需要取舍，上次搁置的内容还可能值得重新处理。Project Agent 维护的是这些**跨越多次执行、持续积累的工作**。

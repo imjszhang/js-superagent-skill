@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0 — 2026-11-30
+
+- Add exact js-superagent 0.18.0-alpha.0 / schema 18 knowledge compatibility and js-longrun 0.2.0-alpha.8 candidate integration.
+- Document event-scoped result coordination, capability checks, historical diagnostics and stopped-project upgrade without replay or deadline reset.
+- Keep business queues, task cadence and periodic reconciliation owned by their existing components. Candidate validation and publication are recorded separately.
+
 ## 0.10.0 — 2026-11-30
 
 - 增加 js-superagent `0.17.0-alpha.0` 与 schema 17 的精确兼容；阶段预算由 SDK 统一实现，技能不另建时钟或执行器补丁。

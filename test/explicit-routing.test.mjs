@@ -7,7 +7,7 @@ import { bindComponents, importComponent } from '../skills/js-superagent-skill/s
 import { syncKnowledge } from '../skills/js-superagent-skill/scripts/knowledge.mjs';
 
 const candidate = process.env.JS_SUPERAGENT_CANDIDATE_PACKAGE;
-test('explicit routing uses public binding, preserves knowledge at schema 17 and refuses unsupported assessors', { skip: !candidate }, async t => {
+test('explicit routing uses public binding, preserves knowledge at the current runtime schema and refuses unsupported assessors', { skip: !candidate }, async t => {
   const base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'skill-route-consumer-')));
   const root = path.join(base, 'project'); fs.mkdirSync(path.join(root, 'node_modules'), { recursive: true });
   fs.symlinkSync(fs.realpathSync(candidate), path.join(root, 'node_modules/js-superagent'));
@@ -31,7 +31,7 @@ test('explicit routing uses public binding, preserves knowledge at schema 17 and
   const registry = sdk.createHarnessRegistry({ adapters: [{ id: 'garden-fixture', version: '1',
     roles: ['worker', 'coordinator'], validate: value => value,
     createDriver: () => ({ reportVersion: 2, async run() { return { version: 2, state: 'ready', summary: 'Synthetic task finished.' }; } }),
-    createAssessor: () => ({ explicitRoutingVersion: 1,
+    createAssessor: () => ({ explicitRoutingVersion: 1, workEventContextVersion: 1,
       async routeExplicit(input) { routes++; return { kind: 'accept', triggerId: input.intent.triggerIds[0],
         ticketId: null, title: 'Record the requested garden observation', reason: 'The original operator explicitly requested work.', read: null }; },
       async assess() { assessments++; assert.fail('The explicit request must not be assessed again'); },
