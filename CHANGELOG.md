@@ -2,9 +2,10 @@
 
 ## 0.11.0 — 2026-11-30
 
-- Add exact js-superagent 0.18.0-alpha.0 / schema 18 knowledge compatibility and js-longrun 0.2.0-alpha.8 candidate integration.
+- Add exact js-superagent 0.18.0-alpha.0 / schema 18 knowledge compatibility and js-longrun 0.2.0-alpha.8 integration.
 - Document event-scoped result coordination, capability checks, historical diagnostics and stopped-project upgrade without replay or deadline reset.
 - Keep business queues, task cadence and periodic reconciliation owned by their existing components. Candidate validation and publication are recorded separately.
+- v0.11.0 is published with its original verified installation archive and annotated tag. The exact-package full skill suite passes 60/60; the locked development baseline remains 56 passed and four opt-in skips. See the [publication and compatibility record](docs/compatibility-0.18.md); this documentation update does not change the released installation tree.
 
 ## 0.10.0 — 2026-11-30
 
