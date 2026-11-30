@@ -22,7 +22,7 @@ A Project Agent for ongoing work.
 
 `js-superagent-skill` 帮你把这样的 Agent 接入自己的项目。你通过 Codex、Claude Code 等工具使用这个 Skill，由 Coding Agent 完成环境接入、任务设计、部署和检查；接入后的长期工作由项目后台运行。
 
-当前候选版本 **0.11.2** 增加 SDK `0.18.0-alpha.2` 的准确支持，保持 schema 18 和 longrun `0.2.0-alpha.8`。路由字段纠错及调用计数由 SDK 负责，技能只维护兼容、绑定和操作边界。候选验证、发布和目标部署分别记录，见[兼容记录](docs/compatibility-0.18.md#0112--0180-alpha2-candidate)。
+当前版本 **0.11.2** 已于 2026-11-30（北京时间）发布，准确源码、annotated tag、main/tag CI 和原始安装归档均已核验。它增加 SDK `0.18.0-alpha.2` 的准确支持，保持 schema 18 和 longrun `0.2.0-alpha.8`；正式 registry 组件组合在 Node 24 和最低 Node 22.13 上均通过 60 项技能测试。路由字段纠错及调用计数由 SDK 负责，技能只维护兼容、绑定和操作边界，详见[发布记录](docs/compatibility-0.18.md#0112--0180-alpha2-publication)。发布不会自动升级项目、重放失败请求或改变业务周期。
 
 此前版本 **0.11.1** 已于 2026-11-30（北京时间）发布，原始安装归档、准确源码、24 个安装文件及 main/tag CI 均已核验。它增加 SDK `0.18.0-alpha.1` 的准确支持，区分已提交的工作结果与原运行的清理归属；schema 18 和 longrun `0.2.0-alpha.8` 保持不变。完整新组件组合在 Node 24 和最低 Node 22.13 上均通过 60 项技能测试，详见[发布与兼容记录](docs/compatibility-0.18.md#0111--0180-alpha1-publication)。发布不会自动升级项目、重放通知或改变业务周期。
 

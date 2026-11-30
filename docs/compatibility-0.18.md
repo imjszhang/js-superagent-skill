@@ -1,5 +1,22 @@
 # Skill 0.11 / SDK 0.18 compatibility and publication
 
+## 0.11.2 / 0.18.0-alpha.2 publication
+
+Skill [v0.11.2](https://github.com/imjszhang/js-superagent-skill/releases/tag/v0.11.2) was published as a stable skill release on 2026-11-30 (Asia/Shanghai). It recognizes exact SDK `0.18.0-alpha.2`, retains schema 18 and pairs with unchanged `js-longrun@0.2.0-alpha.8`. The SDK owns route-field validation, authorized correction and trusted call counters. Skill installation/binding, scheduler ownership and consumer business queues remain separate.
+
+The release source is [`1eb54f98115243ccaa7e9d9ba31435fb487f7ad9`](https://github.com/imjszhang/js-superagent-skill/commit/1eb54f98115243ccaa7e9d9ba31435fb487f7ad9), merged through [PR #31](https://github.com/imjszhang/js-superagent-skill/pull/31). Its complete tree equals validated candidate `ca6cd5c79f35618db76fe63491991fe1cfaa0852`. [Main CI](https://github.com/imjszhang/js-superagent-skill/actions/runs/46381825892) and separate [tag CI](https://github.com/imjszhang/js-superagent-skill/actions/runs/46382034016) passed on that exact source. Annotated tag object `dd70817a085132da41e206b4680af1346d3b79ad` points to it; later documentation updates do not move the tag or replace its assets.
+
+| Original release asset | SHA-256 |
+| --- | --- |
+| [Installable archive](https://github.com/imjszhang/js-superagent-skill/releases/download/v0.11.2/js-superagent-skill-0.11.2.tar.gz) | `0095ca9197293673b786460521639e3e41b59289ee5f8c2b254e8101eeda99f8` |
+| [SHA256SUMS](https://github.com/imjszhang/js-superagent-skill/releases/download/v0.11.2/SHA256SUMS) | `addcd57f4ae5c1c67702921531e3f3f5ae917aeded162ad5a67258e2432c883a` |
+
+Independent remote downloads matched the prepared source archive, GitHub asset sizes/digests, exact Git blob content and full permission bits. The archive contains all **24 installable files** and the complete directory set. Its maintenance tree digest is `8efe090b8c588d1a2229b00f5ff7414b0ecd0044bffc087cf8b17655cca3d7ad`; the sorted file-content inventory digest is `9c411d2ea60ee7ec31bc44de84960a1ffeb175a37505399393fec7bbe129915a`. Only the two listed assets were published. A preliminary local candidate archive was not uploaded; the formal archive was rebuilt from the exact merged source using the complete directory/file/mode verifier and is retained unchanged.
+
+After the SDK's successful trusted publication, a new consumer installed exact registry `js-superagent@0.18.0-alpha.2` and `js-longrun@0.2.0-alpha.8` with lifecycle scripts disabled. All **343 SDK files** matched the tested archive, and standard binding verified the scheduler resolves the same SDK peer. The full skill suite in this consumer passed **60/60 on Node 24.22.1 and 60/60 on minimum Node 22.13.0**, with no skips. Main and tag CI each independently passed the locked baseline (**56 tests, four explicit opt-in skips**), the candidate-enabled tests and the full clean-consumer **60/60** tests against that exact registry pair.
+
+This record establishes skill publication and package compatibility. It does not claim live model behavior, channel delivery or that an existing deployment has been upgraded. Installation does not replay failed requests, reset deadlines or change a consumer's business cadence. The installation tree, original annotated tag and release assets remain unchanged by this documentation update.
+
 ## 0.11.2 / 0.18.0-alpha.2 candidate
 
 The candidate recognizes exact SDK `0.18.0-alpha.2`, retains schemas 14–18 and pairs with unchanged `js-longrun@0.2.0-alpha.8`. Unknown `0.18.0-alpha.3` is rejected. The SDK owns route validation, correction prompts and host-owned invocation diagnostics; the skill adds no router, queue, timer or error suppression. Existing request identities, permission boundaries, retries, deadlines and consumer cadence retain their meaning.
