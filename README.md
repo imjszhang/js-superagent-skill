@@ -22,7 +22,7 @@ A Project Agent for ongoing work.
 
 `js-superagent-skill` 帮你把这样的 Agent 接入自己的项目。你通过 Codex、Claude Code 等工具使用这个 Skill，由 Coding Agent 完成环境接入、任务设计、部署和检查；接入后的长期工作由项目后台运行。
 
-当前开发候选 **0.11.0** 增加 SDK `0.18.0-alpha.0` 的工作结果上下文与 schema 18 维护指引；发布和部署尚待各自验证。此前已发布组合与记录保留在文末。
+当前版本 **0.11.0** 已于 2026-11-30（北京时间）发布，安装归档与准确源码、24 个安装文件及 main/tag CI 均已核验。它支持 SDK `0.18.0-alpha.0` 的工作结果上下文与 schema 18 维护流程，配套组合为 js-longrun `0.2.0-alpha.8`；详见[发布与兼容记录](docs/compatibility-0.18.md)。安装技能不会自动升级已有组件，部署和真实业务验收分别记录。
 
 ## 让长期任务持续推进
 
@@ -186,7 +186,7 @@ js-agent-runtime 按需使用。日常卡片和回答由 js-superagent 的飞书
 - **持续工作有规则。** 任务按配置和授权运行，不会自动替项目决定所有新目标。暂停后续运行与取消正在执行的工作是不同操作。
 - **人的决定会被保留。** “稍后”项可显式重审；系统不会替你作出审核决定，也不会因此自动对外发布。
 - **完成还要核对。** 审核提交后，任务继续执行；结果经过检查才写入项目。状态变化触发及时收集，定时检查作兜底。
-- **仍需按项目验收。** 技能 [v0.10.0 已发布](https://github.com/imjszhang/js-superagent-skill/releases/tag/v0.10.0)，配套 js-superagent `0.17.0-alpha.0` 与 js-longrun `0.2.0-alpha.7` 均已发布并完成准确包核验；发布来源、归档和组合 CI 见[兼容记录](docs/compatibility-0.17.md)。安装技能不会自动升级已有组件，已有测试不代表你的账号、工具和业务流程已经接通。
+- **仍需按项目验收。** 技能 [v0.11.0 已发布](https://github.com/imjszhang/js-superagent-skill/releases/tag/v0.11.0)，js-superagent `0.18.0-alpha.0` 与 js-longrun `0.2.0-alpha.8` 的准确安装组合已通过完整 60/60 技能测试；发布来源、归档及 main/tag CI 见[兼容记录](docs/compatibility-0.18.md)。安装技能不会自动升级已有组件，已有测试不代表你的账号、工具和业务流程已经接通。
 
 ## 文档与参与
 
