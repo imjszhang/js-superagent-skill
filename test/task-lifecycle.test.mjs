@@ -49,11 +49,23 @@ test('installed examples create draft tasks through public CLI without executing
 
 test('offline trial preserves the source task control and artifacts',async t=>{
   const root=sandbox(t),id=await create(root,'report-weekly'),before=saved(root,id);
-  const result=await trialTask({root,id,now,result:{schemaVersion:1,summary:'No changes',report:'# Report\nNo changes',evidence:[],changed:false}});
+  const runtimeHome=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'project-agent-trial-home-')));
+  t.after(()=>fs.rmSync(runtimeHome,{recursive:true,force:true}));
+  let resolveRuntimeLayout;
+  try{({resolveRuntimeLayout}=await import('js-longrun/service-runtime'));assert.equal(typeof resolveRuntimeLayout,'function');}
+  catch(error){if(error.code!=='ERR_PACKAGE_PATH_NOT_EXPORTED')throw error;}
+  const trialRoot=resolveRuntimeLayout
+    ? path.join(resolveRuntimeLayout({projectRoot:root,runtimeHome}).runtimeDir,'trials')
+    : path.join(root,'working/longrun/trials'); // Locked legacy development peer has no service-runtime export.
+  const result=await trialTask({root,id,now,runtimeHome,result:{schemaVersion:1,summary:'No changes',report:'# Report\nNo changes',evidence:[],changed:false}});
   assert.equal(result.production,false);assert.equal(result.result.record.status,'settled');
   assert.equal(result.verification.ok,true);assert.equal(saved(root,id),before);
   assert.deepEqual(fs.readdirSync(taskFile(root,id,'artifacts')),[]);
-  assert.ok(result.directory.startsWith(path.join(root,'working/longrun/trials/')));
+  if(resolveRuntimeLayout){
+    assert.equal(path.basename(result.directory),'project');assert.equal(path.dirname(path.dirname(result.directory)),trialRoot);
+    assert.ok(path.basename(path.dirname(result.directory)).startsWith(`${id}-`));
+    assert.ok(trialRoot.startsWith(`${runtimeHome}${path.sep}`));assert.equal(fs.existsSync(path.join(root,'working/longrun/trials')),false);
+  }else assert.equal(path.dirname(result.directory),trialRoot);
 });
 
 test('pause, resume and disable retain the in-flight identity; disabled requires explicit enable',async t=>{
