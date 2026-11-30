@@ -1,5 +1,13 @@
 # Skill 0.11 / SDK 0.18 compatibility and publication
 
+## 0.11.2 / 0.18.0-alpha.2 candidate
+
+The candidate recognizes exact SDK `0.18.0-alpha.2`, retains schemas 14–18 and pairs with unchanged `js-longrun@0.2.0-alpha.8`. Unknown `0.18.0-alpha.3` is rejected. The SDK owns route validation, correction prompts and host-owned invocation diagnostics; the skill adds no router, queue, timer or error suppression. Existing request identities, permission boundaries, retries, deadlines and consumer cadence retain their meaning.
+
+Candidate checks, registry publication, skill tag/archive verification, stopped-project deployment and live channel acceptance are separate stages. Installation does not replay historical requests or turn a failed route into accepted work. The local candidate uses SDK source `7a48261bb0cbad7b2295d23ef6f0750fc9e7ae40`, with `sourceDirty: false` in its preparation manifest. Its archive SHA-256 is `3552305897680d2b52b9c15348aaa4542381210c27533818e72aaff7891d78f1`; all 343 installed SDK files match that archive. The scheduler is the unchanged registry `0.2.0-alpha.8` package, integrity `sha512-8T+j4FLfnozD2jxHr0/hmWOc/dMSee9K2N0UyTLQPLDWBLskweJbDENQqTeC1UGJWlioAtSlwALKhk9gazyw3w==`.
+
+The locked development baseline passed **56 tests**, with four explicitly opt-in tests skipped. The complete skill suite copied into one fresh package consumer passed **60/60 on Node 24.22.1 and 60/60 on minimum Node 22.13.0**, without skips. Standard binding verifies that the scheduler resolves the same SDK peer, and tests cover knowledge/schema, material configuration, host facts, reconciliation and explicit routing capability. The candidate's CI selects exact alpha.2 and repeats both baseline and clean-consumer checks. Registry SDK verification, skill publication and deployment are still pending at this candidate stage; isolated checks do not establish real model behavior or channel delivery.
+
 ## 0.11.1 / 0.18.0-alpha.1 publication
 
 Skill [v0.11.1](https://github.com/imjszhang/js-superagent-skill/releases/tag/v0.11.1) was published and its original release assets verified on 2026-11-30 (Asia/Shanghai). It recognizes exact SDK `0.18.0-alpha.1` with unchanged state schema 18 and `js-longrun@0.2.0-alpha.8`. It documents the SDK distinction between a committed work result and the original execution's retained cleanup ownership. Ordinary runtime observations, bounded explicit context reads, permissions and consumer scheduling retain their existing meaning. The existing published scheduler archive was reused without repacking or a new scheduler release.

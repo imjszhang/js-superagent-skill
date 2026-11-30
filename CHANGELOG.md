@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.2 — 2026-11-30
+
+- Add exact js-superagent 0.18.0-alpha.2 compatibility with unchanged schema 18 and js-longrun 0.2.0-alpha.8; unknown subsequent versions remain rejected.
+- Document shared route-field repair, authorized branch changes and trusted routing-call diagnostics without implementing routing or scheduling in the skill.
+- Keep component publication, stopped-project deployment and live channel acceptance separate. No historical request replay or consumer schedule change.
+
 ## 0.11.1 — 2026-11-30
 
 Published as stable skill [v0.11.1](https://github.com/imjszhang/js-superagent-skill/releases/tag/v0.11.1). The original source, annotated tag, main/tag CI, installable archive and checksums have been verified; see the [publication record](docs/compatibility-0.18.md#0111--0180-alpha1-publication). Runtime components remain alpha releases, and project deployment is separate.
