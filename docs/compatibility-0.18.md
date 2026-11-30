@@ -1,10 +1,27 @@
-# Skill 0.11.0 / SDK 0.18 compatibility and publication
+# Skill 0.11 / SDK 0.18 compatibility and publication
 
-## 0.11.1 / 0.18.0-alpha.1 candidate
+## 0.11.1 / 0.18.0-alpha.1 publication
 
-The follow-up candidate recognizes exact SDK `0.18.0-alpha.1` with unchanged state schema 18 and `js-longrun@0.2.0-alpha.8`. It documents the SDK distinction between a committed work result and the original execution's retained cleanup ownership. Ordinary runtime observations, bounded explicit context reads, permissions and consumer scheduling retain their existing meaning. A new scheduler publication is not required by this peer-compatible SDK patch; the exact pair still requires a fresh clean-consumer check.
+Skill [v0.11.1](https://github.com/imjszhang/js-superagent-skill/releases/tag/v0.11.1) was published and its original release assets verified on 2026-11-30 (Asia/Shanghai). It recognizes exact SDK `0.18.0-alpha.1` with unchanged state schema 18 and `js-longrun@0.2.0-alpha.8`. It documents the SDK distinction between a committed work result and the original execution's retained cleanup ownership. Ordinary runtime observations, bounded explicit context reads, permissions and consumer scheduling retain their existing meaning. The existing published scheduler archive was reused without repacking or a new scheduler release.
 
-The locked development baseline passes 56 tests with four explicit optional skips. Final candidate archives, the full exact-pair suite, publication and deployment will be recorded after those steps complete. These development checks do not establish live notification delivery or a deployed fix.
+The release source is [`b0e6e051556264c528178b6277f10b5e47ebccb3`](https://github.com/imjszhang/js-superagent-skill/commit/b0e6e051556264c528178b6277f10b5e47ebccb3), merged through [PR #29](https://github.com/imjszhang/js-superagent-skill/pull/29). Its complete tree equals the validated `b867b5ac27313c4fd91cb425d7619c8888431408` candidate. [Main CI](https://github.com/imjszhang/js-superagent-skill/actions/runs/46359785424) and the separate [tag CI](https://github.com/imjszhang/js-superagent-skill/actions/runs/46359972134) passed at that exact source. Annotated tag object `ce5a7b97f222ce5e567347a0aa6dc5a5d89042ef` points to that commit; later documentation commits do not move it.
+
+The [original installation archive](https://github.com/imjszhang/js-superagent-skill/releases/download/v0.11.1/js-superagent-skill-0.11.1.tar.gz) has SHA-256 `4ea879b92e7c2c409f58a54d4f7e9b4ce834b2540e503a476c055392dafff3e6`. The [SHA256SUMS asset](https://github.com/imjszhang/js-superagent-skill/releases/download/v0.11.1/SHA256SUMS) has SHA-256 `f90701d458d6f2c97c2e038fe3b91aff942fdf9cefa9346dadaa877e450c5d17`. The published stable release contains exactly those two uploaded assets. Independent download verification matched all 24 installable files, the complete directory set, Git blob contents and permissions, and both tree digests; the maintenance tree digest is `6b62d2567c3e5ca04104b2c301ad6b4cd452d4c415a88484ec5a9f3c20ea0dd1`. The original archive is retained rather than rebuilt from a later documentation commit.
+
+The locked development baseline passes 56 tests with four explicit optional skips. A separate clean consumer installed the exact SDK candidate archive, the verified published longrun archive and one shared SDK peer, with lifecycle scripts disabled. Its full matrix passed:
+
+| Consumer check | Node 24.22.1 | Node 22.13.0 |
+| --- | ---: | ---: |
+| Full skill suite using the installed component pair | 60/60 | 60/60 |
+| Longrun package check and full suite | 213/213 | 213/213 |
+| Independent host unit/integration suite | 172/172 | Not run |
+| Synthetic managed-command intake and notifications | 1/1 | Not run |
+
+These six final runs had no failures, cancellations or skips. Counts describe executions across projects and Node versions, not unique tests. After validation, all 343 SDK and 31 longrun archived files still matched their original bytes and full permissions. The skill's 39 source/test files, the scheduler's 21 verification-only files and the host's installed 24-file skill tree also matched their fixed Git sources. One initial host run overlapped the four component suites and exhausted an existing 30 ms crash-fixture lease before its first claim; that failed observation is retained. The unchanged standard host suite passed when rerun alone, without changing a timeout, source file or assertion.
+
+Publication is verified. Installing the skill does not upgrade a running project, replay historical notifications or change its schedule. Synthetic tests do not establish real model behavior, business collection or external delivery; deployment and live acceptance require their own evidence.
+
+## 0.11.0 / 0.18.0-alpha.0 publication
 
 Skill [v0.11.0](https://github.com/imjszhang/js-superagent-skill/releases/tag/v0.11.0) was published and its release assets verified on 2026-11-30 (Asia/Shanghai). It recognizes the exact `js-superagent@0.18.0-alpha.0` package with state schemas 14–18; the verified current combination uses `js-longrun@0.2.0-alpha.8`. The runtime packages remain alpha releases. Package-layout recognition does not establish a running assessor's `workEventContextVersion: 1` capability or migrate a project. Deployment and real channel acceptance remain separate checks.
 
