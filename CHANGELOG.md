@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.1 — 2026-11-30
+
+- Add exact js-superagent 0.18.0-alpha.1 compatibility with unchanged schema 18 and js-longrun 0.2.0-alpha.8.
+- Explain the distinction between committed work-result facts and execution cleanup ownership; keep ordinary process observation and explicit context reads unchanged.
+- Installation does not migrate schema 18, replay notifications or change a consumer schedule. Candidate checks, publication and deployment remain separate stages.
+
 ## 0.11.0 — 2026-11-30
 
 - Add exact js-superagent 0.18.0-alpha.0 / schema 18 knowledge compatibility and js-longrun 0.2.0-alpha.8 integration.

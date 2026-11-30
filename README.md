@@ -22,6 +22,8 @@ A Project Agent for ongoing work.
 
 `js-superagent-skill` 帮你把这样的 Agent 接入自己的项目。你通过 Codex、Claude Code 等工具使用这个 Skill，由 Coding Agent 完成环境接入、任务设计、部署和检查；接入后的长期工作由项目后台运行。
 
+开发候选 **0.11.1** 增加 SDK `0.18.0-alpha.1` 的准确支持；工作结果区分已提交的业务结果与原运行的清理归属，schema 18 和 longrun `0.2.0-alpha.8` 保持。候选验证、正式发布与项目采用分别记录。
+
 当前版本 **0.11.0** 已于 2026-11-30（北京时间）发布，安装归档与准确源码、24 个安装文件及 main/tag CI 均已核验。它支持 SDK `0.18.0-alpha.0` 的工作结果上下文与 schema 18 维护流程，配套组合为 js-longrun `0.2.0-alpha.8`；详见[发布与兼容记录](docs/compatibility-0.18.md)。安装技能不会自动升级已有组件，部署和真实业务验收分别记录。
 
 ## 让长期任务持续推进

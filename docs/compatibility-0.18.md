@@ -1,5 +1,11 @@
 # Skill 0.11.0 / SDK 0.18 compatibility and publication
 
+## 0.11.1 / 0.18.0-alpha.1 candidate
+
+The follow-up candidate recognizes exact SDK `0.18.0-alpha.1` with unchanged state schema 18 and `js-longrun@0.2.0-alpha.8`. It documents the SDK distinction between a committed work result and the original execution's retained cleanup ownership. Ordinary runtime observations, bounded explicit context reads, permissions and consumer scheduling retain their existing meaning. A new scheduler publication is not required by this peer-compatible SDK patch; the exact pair still requires a fresh clean-consumer check.
+
+The locked development baseline passes 56 tests with four explicit optional skips. Final candidate archives, the full exact-pair suite, publication and deployment will be recorded after those steps complete. These development checks do not establish live notification delivery or a deployed fix.
+
 Skill [v0.11.0](https://github.com/imjszhang/js-superagent-skill/releases/tag/v0.11.0) was published and its release assets verified on 2026-11-30 (Asia/Shanghai). It recognizes the exact `js-superagent@0.18.0-alpha.0` package with state schemas 14–18; the verified current combination uses `js-longrun@0.2.0-alpha.8`. The runtime packages remain alpha releases. Package-layout recognition does not establish a running assessor's `workEventContextVersion: 1` capability or migrate a project. Deployment and real channel acceptance remain separate checks.
 
 The SDK owns event-scoped result input, per-attempt sessions, dependency validation, diagnostic history and schema 18. The skill owns installation/binding and maintenance instructions. Longrun retains its scheduling, report reconciliation and settlement behavior. Consumer business logic and cadence are not part of this compatibility layer.
