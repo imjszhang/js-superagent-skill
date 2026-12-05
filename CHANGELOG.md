@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.3 — 2026-12-06
+
+- Add exact `js-superagent@0.18.0-alpha.3` compatibility with unchanged schema 18 and `js-longrun@0.2.0-alpha.8`; the SDK owns its Codex isolation preflight fix.
+- Update the pinned development dependencies and component inventory to distinguish the SDK's npm `alpha` and `latest` tags; verify optional Feishu SDK `1.77.0` package resolution.
+- Pass the exact-package Skill suite 60/60 on Node 24.22.1 and 22.13.0. Skill publication, stopped-project deployment and live channel acceptance remain separate steps; this release does not replay requests or change consumer schedules.
+
 ## 0.11.2 — 2026-11-30
 
 Published as stable skill [v0.11.2](https://github.com/imjszhang/js-superagent-skill/releases/tag/v0.11.2). The exact source, annotated tag, separate main/tag CI and original installation assets have been verified; see the [publication record](docs/compatibility-0.18.md#0112--0180-alpha2-publication). Project deployment and live delivery remain separate checks.
