@@ -1,6 +1,6 @@
 {
   "name": "js-superagent-skill",
-  "version": "0.11.2",
+  "version": "0.11.3",
   "private": true,
   "type": "module",
   "description": "Project Agent skill for designing, deploying and maintaining ongoing project tasks.",
@@ -14,7 +14,7 @@
     "check:version": "node scripts/check-version.mjs"
   },
   "devDependencies": {
-    "js-longrun": "0.1.0-alpha.2",
-    "js-superagent": "0.14.0-alpha.1"
+    "js-longrun": "0.2.0-alpha.8",
+    "js-superagent": "0.18.0-alpha.3"
   }
 }
