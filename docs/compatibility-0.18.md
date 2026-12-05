@@ -1,14 +1,27 @@
 # Skill 0.11 / SDK 0.18 compatibility and publication
 
-## 0.11.3 / 0.18.0-alpha.3 candidate
+## 0.11.3 / 0.18.0-alpha.3 publication
+
+Skill [v0.11.3](https://github.com/imjszhang/js-superagent-skill/releases/tag/v0.11.3) was published as a stable skill release on 2026-12-06 (Asia/Shanghai). It recognizes exact `js-superagent@0.18.0-alpha.3`, retains schema 18 and pairs with unchanged `js-longrun@0.2.0-alpha.8`. The SDK owns the Codex isolation preflight fix; the Skill updates its accurate compatibility, pinned development dependencies and upgrade guidance without changing a consumer's tasks, routing or business cadence.
+
+The release source is [`7ecd15994c73a0a7e684a2cdfa2f298d52ce99eb`](https://github.com/imjszhang/js-superagent-skill/commit/7ecd15994c73a0a7e684a2cdfa2f298d52ce99eb), merged through [PR #33](https://github.com/imjszhang/js-superagent-skill/pull/33). [Main CI](https://github.com/imjszhang/js-superagent-skill/actions/runs/47557394271) and separate [tag CI](https://github.com/imjszhang/js-superagent-skill/actions/runs/47557405216) both passed on that exact commit. The annotated tag `v0.11.3` points to it; this later documentation commit does not move the tag or replace its assets.
+
+| Original release asset | SHA-256 |
+| --- | --- |
+| [Installable archive](https://github.com/imjszhang/js-superagent-skill/releases/download/v0.11.3/js-superagent-skill-0.11.3.tar.gz) | `3bb45ff349463242f9bff32fafaf1442f9eb74ac90f2011c588a447807523b0e` |
+| [SHA256SUMS](https://github.com/imjszhang/js-superagent-skill/releases/download/v0.11.3/SHA256SUMS) | `12fb0c11774dee619cf9612bd23d1eec5216c9186584fe72d76de6f3ed643efe` |
+
+Independent download verification matched the uploaded assets and all **24 installable files** against the release source, including exact bytes and file modes. The accurate published SDK/scheduler pair passed the full Skill suite **60/60 on Node 24.22.1 and 60/60 on minimum Node 22.13.0**, without skips; the CI also passed on main and the annotated tag. Optional `@larksuiteoapi/node-sdk@1.77.0` resolved and imported in the isolated consumer. These checks establish package compatibility and Skill publication, not deployment in a particular project, a live bot connection or message delivery. Installation does not replay historical requests, reset deadlines, change business cadence or migrate existing schema 18 projects.
+
+## 0.11.3 / 0.18.0-alpha.3 candidate verification (historical)
 
 On 2026-12-06 (Asia/Shanghai), npm's `js-superagent` `alpha` tag points to [0.18.0-alpha.3](https://www.npmjs.com/package/js-superagent/v/0.18.0-alpha.3), while `latest` remains `0.18.0-alpha.2`. The [SDK GitHub release](https://github.com/imjszhang/js-superagent/releases/tag/v0.18.0-alpha.3) identifies source `5e66c6b51990c7d675645f25b527cbc8227c45f9` and a fix to Codex isolation preflight for the ChatGPT bundled CLI `0.174.0-alpha.17`. Probes use ordinary stdio startup and identify themselves in `initialize`. Its release reports real preflight checks against bundled `0.174.0-alpha.17` and standalone `0.173.0`, clean registry loading, artifact integrity, npm signature and provenance verification, and passing GitHub checks. The Skill does not implement a driver workaround.
 
-The Skill `0.11.3` candidate recognizes exact SDK alpha.3 with unchanged schema 18 and the unchanged [js-longrun@0.2.0-alpha.8](https://www.npmjs.com/package/js-longrun/v/0.2.0-alpha.8). The optional [js-agent-runtime@0.3.2](https://www.npmjs.com/package/js-agent-runtime/v/0.3.2) is unchanged. The npm `latest` for optional [@larksuiteoapi/node-sdk](https://www.npmjs.com/package/%40larksuiteoapi/node-sdk) is `1.77.0`, whereas the previous Skill combination verified `1.76.0`; use the actual selected installation to verify SDK resolution and channel behavior. [@larksuite/cli](https://www.npmjs.com/package/%40larksuite/cli) remains `1.0.100` and is for access checks, not the production callback path.
+At the candidate stage, Skill `0.11.3` recognized exact SDK alpha.3 with unchanged schema 18 and the unchanged [js-longrun@0.2.0-alpha.8](https://www.npmjs.com/package/js-longrun/v/0.2.0-alpha.8). The optional [js-agent-runtime@0.3.2](https://www.npmjs.com/package/js-agent-runtime/v/0.3.2) was unchanged. The npm `latest` for optional [@larksuiteoapi/node-sdk](https://www.npmjs.com/package/%40larksuiteoapi/node-sdk) was `1.77.0`, whereas the previous Skill combination verified `1.76.0`; use the actual selected installation to verify SDK resolution and channel behavior. [@larksuite/cli](https://www.npmjs.com/package/%40larksuite/cli) remained `1.0.100` and is for access checks, not the production callback path.
 
 The repository's development dependencies are now pinned to SDK alpha.3 and longrun alpha.8. Local `npm run check` passed 56 tests with four opt-in component tests skipped. An isolated npm installation of exact SDK alpha.3, longrun alpha.8 and Feishu SDK 1.77.0 passed all 60 Skill tests with no skips on both Node 24.22.1 and the minimum Node 22.13.0. The selected SDK resolved and imported Feishu SDK 1.77.0. These checks do not exercise a real bot connection or message delivery.
 
-Clean exact-package consumer checks, Skill tag/archive publication, stopped-project deployment and real channel acceptance are separate stages. Skill publication and this machine's upgrades are pending for this candidate. Installing a new Skill or SDK does not replay historical failures, reset deadlines, change business cadence or migrate an existing schema 18 project.
+At this candidate stage, Skill publication and this machine's upgrades were still pending. The publication outcome is recorded above; stopped-project deployment and real channel acceptance remain separate stages. Installing a new Skill or SDK does not replay historical failures, reset deadlines, change business cadence or migrate an existing schema 18 project.
 
 ## Component releases on 2026-12-05
 
