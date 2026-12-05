@@ -1,5 +1,11 @@
 # Skill 0.11 / SDK 0.18 compatibility and publication
 
+## Component releases on 2026-12-05
+
+The npm `latest` and `alpha` tags both resolve to the versions tested together for skill v0.11.2: [js-superagent@0.18.0-alpha.2](https://www.npmjs.com/package/js-superagent/v/0.18.0-alpha.2) and [js-longrun@0.2.0-alpha.8](https://www.npmjs.com/package/js-longrun/v/0.2.0-alpha.8).
+
+The optional execution adapter's [GitHub release v0.3.2](https://github.com/imjszhang/js-agent-runtime/releases/tag/v0.3.2) matches [js-agent-runtime@0.3.2 on npm](https://www.npmjs.com/package/js-agent-runtime/v/0.3.2). Its tag points to publishing commit `576bfde35607de11a4d2b92c97066f79add4fc77`. The attached archive matches the npm tarball (SHA-1 `1adc295c3914e4a8d0c1da54723c521756769101`). Projects using the adapter should verify their configured CLI with the [setup guide](../skills/js-superagent-skill/references/setup.md).
+
 ## 0.11.2 / 0.18.0-alpha.2 publication
 
 Skill [v0.11.2](https://github.com/imjszhang/js-superagent-skill/releases/tag/v0.11.2) was published as a stable skill release on 2026-11-30 (Asia/Shanghai). It recognizes exact SDK `0.18.0-alpha.2`, retains schema 18 and pairs with unchanged `js-longrun@0.2.0-alpha.8`. The SDK owns route-field validation, authorized correction and trusted call counters. Skill installation/binding, scheduler ownership and consumer business queues remain separate.
