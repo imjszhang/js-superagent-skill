@@ -179,7 +179,7 @@ Project Agent 是这些组件在你的项目中的组合。**项目保存业务�
 | 执行适配 | 按需要调用具体的 Agent 工具 | [js-agent-runtime](https://github.com/imjszhang/js-agent-runtime) |
 | 飞书接入 | 配置账号、检查权限和排查飞书问题 | [lark-cli](https://github.com/larksuite/cli) |
 
-截至 2026-12-06，npm 的 `js-superagent` `alpha` 指向 `0.18.0-alpha.3`，`latest` 仍指向 `0.18.0-alpha.2`；`js-longrun` 的两个标签均指向 `0.2.0-alpha.8`。可选执行适配器 `js-agent-runtime` 的 npm 默认版本与 GitHub Release 均为 `0.3.2`；飞书 SDK 的 npm `latest` 为 `1.77.0`，飞书 CLI 为 `1.0.100`。实际安装选准确版本，并按项目核验模型 CLI。[组件与发布记录](docs/compatibility-0.18.md#0113--0180-alpha3-publication)
+截至 2026-12-06，npm 上 `js-superagent` 的 `latest` 和 `alpha` 均指向 `0.18.0-alpha.3`；`js-longrun` 的两个标签均指向 `0.2.0-alpha.8`。可选执行适配器 `js-agent-runtime` 的 npm 默认版本与 GitHub Release 均为 `0.3.2`；飞书 SDK 的 npm `latest` 为 `1.77.0`，飞书 CLI 为 `1.0.100`。实际安装选准确版本，并按项目核验模型 CLI。[组件与发布记录](docs/compatibility-0.18.md#0113--0180-alpha3-publication)
 
 日常卡片和回答由 js-superagent 的飞书通道处理；lark-cli 用于接入与诊断。运行包可以全局共享，后台仍按项目分别部署；Lark/飞书采用一个项目一个 App，同一项目可配置多个群，跨项目不共用 App。接入前核对应用归属，具体保护能力与迁移边界见[飞书接入](skills/js-superagent-skill/references/feishu.md)。组件路径、版本和 Node 记录在本机的项目绑定中；全局更新前须核对并停止所有受影响服务，避免运行中混用新旧文件。直接导入 SDK 的既有项目还需迁移加载入口，不能仅删除本地依赖。[共享安装与迁移 →](skills/js-superagent-skill/references/setup.md#共享组件与已有项目迁移)
 
