@@ -138,7 +138,7 @@ js-superagent-skill 仓库
 
 longrun 的服务管理器负责这两个入口，不复用 superagent 专属的服务管理器或执行租约。安装不启动，启动不启用任务；停止 longrun 不取消 Worker，也不停止 superagent。纯只读管理查询读取既有心跳与状态，并可调用 superagent 已有公开健康/身份接口；不通过业务 SDK 的 `.init()` 补造观察。等待审核、Worker 完成、业务结算和视图刷新分别显示，记录时间滞后也应可见。
 
-js-agent-runtime 提供一次执行尝试的 `plan`、`probe`、`run` 等接口，可供宿主适配器或可信子任务使用。superagent 自身也能直接调用其原生执行器，不能把 runtime 画成所有工单必经的一层。[runtime 文档](https://github.com/imjszhang/js-agent-runtime/blob/main/README.md)
+js-agent-runtime 提供一次执行尝试的 `plan`、`probe`、`run` 等接口，可供宿主适配器或可信子任务使用。superagent 自身也能直接调用其原生执行器，不能把 runtime 画成所有工单必经的一层。若项目通过外部消息触发多阶段宿主制作/交付，可采用“明确请求路由 + 交接文件 + `jobs set` 受管命令”模式，详见 [受管流水线与外部触发接入](../skills/js-superagent-skill/references/managed-pipelines.md) 与 [runtime 文档](https://github.com/imjszhang/js-agent-runtime/blob/main/README.md)。
 
 ## 审核与即时结算
 

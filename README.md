@@ -203,6 +203,7 @@ Project Agent 是这些组件在你的项目中的组合。**项目保存业务�
 | 使用技能 | [Agent 操作入口](skills/js-superagent-skill/SKILL.md) |
 | 接入自己的项目 | [安装与配置](skills/js-superagent-skill/references/setup.md) |
 | 设计新的长期任务 | [任务设计](skills/js-superagent-skill/references/tasks.md) |
+| 接入受管流水线 | [受管流水线与外部触发接入](skills/js-superagent-skill/references/managed-pipelines.md) |
 | 查看进度、恢复任务 | [运行维护](skills/js-superagent-skill/references/operations.md) · [飞书接入](skills/js-superagent-skill/references/feishu.md) |
 | 了解实现 | [项目级架构与设计依据](docs/project-architecture.md) |
 | 开发与升级技能 | [维护指南](docs/maintaining.md) · [变更记录](CHANGELOG.md) |
