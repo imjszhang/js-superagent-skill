@@ -22,7 +22,9 @@ A Project Agent for ongoing work.
 
 `js-superagent-skill` 帮你把这样的 Agent 接入自己的项目。你通过 Codex、Claude Code 等工具使用这个 Skill，由 Coding Agent 完成环境接入、任务设计、部署和检查；接入后的长期工作由项目后台运行。
 
-当前版本 **0.11.3** 已于 2026-12-06（北京时间）发布，对应已发布的 `js-superagent@0.18.0-alpha.3`，继续搭配 `js-longrun@0.2.0-alpha.8` 和 schema 18。新版 SDK 修复 ChatGPT 内置 Codex 的隔离预检；技能增加准确版本兼容与升级指引，不改变项目任务、路由或业务周期。准确安装组合在 Node 24 和最低 Node 22.13 上均通过 60 项技能测试；准确源码、annotated tag、main/tag CI 和原始安装归档均已核验。目标项目升级仍需分别核验，详见[发布记录](docs/compatibility-0.18.md#0113--0180-alpha3-publication)。
+当前版本 **0.11.4** 已于 2026-12-08（北京时间）准备发布，对应已发布的 `js-superagent@0.18.0-alpha.4`，继续搭配 `js-longrun@0.2.0-alpha.8` 和 schema 18。新版 SDK 为受管命令配置提供可选 `holdSlot: true`，可在隔离工作区模式下避免单机独占命令提前让出槽位导致并发冲突；技能补充了受管流水线接入指引与 `0.18.0-alpha.4` 兼容校验，不改变项目任务、路由或业务周期，详见[兼容与发布记录](docs/compatibility-0.18.md#0114--0180-alpha4-publication)。
+
+此前版本 **0.11.3** 已于 2026-12-06（北京时间）发布，对应 `js-superagent@0.18.0-alpha.3`，继续搭配 `js-longrun@0.2.0-alpha.8` 和 schema 18。新版 SDK 修复 ChatGPT 内置 Codex 的隔离预检；技能增加准确版本兼容与升级指引，不改变项目任务、路由或业务周期。准确安装组合在 Node 24 和最低 Node 22.13 上均通过 60 项技能测试；准确源码、annotated tag、main/tag CI 和原始安装归档均已核验。目标项目升级仍需分别核验，详见[发布记录](docs/compatibility-0.18.md#0113--0180-alpha3-publication)。
 
 此前版本 **0.11.2** 已于 2026-11-30（北京时间）发布，准确源码、annotated tag、main/tag CI 和原始安装归档均已核验。它增加 SDK `0.18.0-alpha.2` 的准确支持，保持 schema 18 和 longrun `0.2.0-alpha.8`；正式 registry 组件组合在 Node 24 和最低 Node 22.13 上均通过 60 项技能测试。路由字段纠错及调用计数由 SDK 负责，技能只维护兼容、绑定和操作边界，详见[发布记录](docs/compatibility-0.18.md#0112--0180-alpha2-publication)。发布不会自动升级项目、重放失败请求或改变业务周期。
 
@@ -179,7 +181,7 @@ Project Agent 是这些组件在你的项目中的组合。**项目保存业务�
 | 执行适配 | 按需要调用具体的 Agent 工具 | [js-agent-runtime](https://github.com/imjszhang/js-agent-runtime) |
 | 飞书接入 | 配置账号、检查权限和排查飞书问题 | [lark-cli](https://github.com/larksuite/cli) |
 
-截至 2026-12-06，npm 上 `js-superagent` 的 `latest` 和 `alpha` 均指向 `0.18.0-alpha.3`；`js-longrun` 的两个标签均指向 `0.2.0-alpha.8`。可选执行适配器 `js-agent-runtime` 的 npm 默认版本与 GitHub Release 均为 `0.3.2`；飞书 SDK 的 npm `latest` 为 `1.77.0`，飞书 CLI 为 `1.0.100`。实际安装选准确版本，并按项目核验模型 CLI。[组件与发布记录](docs/compatibility-0.18.md#0113--0180-alpha3-publication)
+截至 2026-12-08，npm 上 `js-superagent` 的 `alpha` 指向 `0.18.0-alpha.4`、`latest` 仍指向 `0.18.0-alpha.3`；`js-longrun` 的两个标签均指向 `0.2.0-alpha.8`。可选执行适配器 `js-agent-runtime` 的 npm 默认版本与 GitHub Release 均为 `0.3.2`；飞书 SDK 的 npm `latest` 为 `1.77.0`，飞书 CLI 为 `1.0.100`。实际安装选准确版本，并按项目核验模型 CLI。[组件与发布记录](docs/compatibility-0.18.md#0114--0180-alpha4-publication)
 
 日常卡片和回答由 js-superagent 的飞书通道处理；lark-cli 用于接入与诊断。运行包可以全局共享，后台仍按项目分别部署；Lark/飞书采用一个项目一个 App，同一项目可配置多个群，跨项目不共用 App。接入前核对应用归属，具体保护能力与迁移边界见[飞书接入](skills/js-superagent-skill/references/feishu.md)。组件路径、版本和 Node 记录在本机的项目绑定中；全局更新前须核对并停止所有受影响服务，避免运行中混用新旧文件。直接导入 SDK 的既有项目还需迁移加载入口，不能仅删除本地依赖。[共享安装与迁移 →](skills/js-superagent-skill/references/setup.md#共享组件与已有项目迁移)
 
@@ -194,7 +196,7 @@ Project Agent 是这些组件在你的项目中的组合。**项目保存业务�
 - **持续工作有规则。** 任务按配置和授权运行，不会自动替项目决定所有新目标。暂停后续运行与取消正在执行的工作是不同操作。
 - **人的决定会被保留。** “稍后”项可显式重审；系统不会替你作出审核决定，也不会因此自动对外发布。
 - **完成还要核对。** 审核提交后，任务继续执行；结果经过检查才写入项目。状态变化触发及时收集，定时检查作兜底。
-- **仍需按项目验收。** [技能 v0.11.3 已发布](https://github.com/imjszhang/js-superagent-skill/releases/tag/v0.11.3)，js-superagent `0.18.0-alpha.3` 与 js-longrun `0.2.0-alpha.8` 准确安装组合已通过完整 60/60 技能测试。项目部署仍需分别核验；安装技能不会自动升级已有组件，也不证明账号、工具和业务流程已经接通。
+- **仍需按项目验收。** [技能 v0.11.4 已发布](https://github.com/imjszhang/js-superagent-skill/releases/tag/v0.11.4)，js-superagent `0.18.0-alpha.4` 与 js-longrun `0.2.0-alpha.8` 准确安装组合已通过完整 60/60 技能测试。项目部署仍需分别核验；安装技能不会自动升级已有组件，也不证明账号、工具和业务流程已经接通。
 
 ## 文档与参与
 

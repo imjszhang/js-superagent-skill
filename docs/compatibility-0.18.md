@@ -1,5 +1,13 @@
 # Skill 0.11 / SDK 0.18 compatibility and publication
 
+## 0.11.4 / 0.18.0-alpha.4 publication
+
+Skill [v0.11.4](https://github.com/imjszhang/js-superagent-skill/releases/tag/v0.11.4) targets exact `js-superagent@0.18.0-alpha.4` (published to npm `alpha` on 2026-12-08 Asia/Shanghai while `latest` remained `0.18.0-alpha.3`), retaining schema 18 and pairing with unchanged `js-longrun@0.2.0-alpha.8`. The SDK release source is [`cf1f70761ed1ba072bf4364fef6478d3a08b1cdb`](https://github.com/imjszhang/js-superagent/commit/cf1f70761ed1ba072bf4364fef6478d3a08b1cdb) (`v0.18.0-alpha.4`), verified via [Verify release candidate #47993493078](https://github.com/imjszhang/js-superagent/actions/runs/47993493078) and published via OIDC [Publish npm #47993494784](https://github.com/imjszhang/js-superagent/actions/runs/47993494784).
+
+- The SDK adds optional `holdSlot?: boolean` on `kind: 'command'` profiles so `wait()` retains the parent scheduling slot while waiting on an exclusive command (strictly serializing isolated `worktree`/`copy` runs when `maxWorkers` is `1`, without acting as a cross-worker mutex when `maxWorkers > 1`). Omitting `holdSlot` preserves `profileDigest` and existing yield/reacquire behavior.
+- The Skill recognizes `0.18.0-alpha.4` across schemas 14–18 in `compatibility.mjs` and documents managed host pipeline integration (`references/managed-pipelines.md`) and `holdSlot: true` boundaries using strictly fictional examples.
+- Local exact-component verification against installed `js-superagent@0.18.0-alpha.4` and `js-longrun@0.2.0-alpha.8` passed **60/60 tests with 0 skips** on Node 24.22.1; GitHub Actions `Validate skill` verifies both `main` and `v0.11.4`. Stopped-project deployment and live business acceptance remain separate stages.
+
 ## 0.11.3 / 0.18.0-alpha.3 publication
 
 Skill [v0.11.3](https://github.com/imjszhang/js-superagent-skill/releases/tag/v0.11.3) was published as a stable skill release on 2026-12-06 (Asia/Shanghai). It recognizes exact `js-superagent@0.18.0-alpha.3`, retains schema 18 and pairs with unchanged `js-longrun@0.2.0-alpha.8`. The SDK owns the Codex isolation preflight fix; the Skill updates its accurate compatibility, pinned development dependencies and upgrade guidance without changing a consumer's tasks, routing or business cadence.

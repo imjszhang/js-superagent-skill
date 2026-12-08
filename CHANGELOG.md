@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.4 — 2026-12-08
+
+- Add exact `js-superagent@0.18.0-alpha.4` compatibility with unchanged schema 18 and `js-longrun@0.2.0-alpha.8`; the SDK adds optional `holdSlot?: boolean` on `kind: 'command'` profiles to retain the parent slot while waiting without changing `profileDigest` when omitted.
+- Document the managed host pipeline pattern in `skills/js-superagent-skill/references/managed-pipelines.md`, including single-machine exclusive `holdSlot: true` usage and `maxWorkers > 1` boundaries using an independent fictional example.
+- Keep stopped-project deployment and live channel acceptance separate; installing or upgrading this skill does not modify consumer schedules, replay failed tickets, or migrate runtime state.
+
 ## 0.11.3 — 2026-12-06
 
 Published as stable skill [v0.11.3](https://github.com/imjszhang/js-superagent-skill/releases/tag/v0.11.3). The exact source, annotated tag, separate main/tag CI and original installation assets have been verified; see the [publication record](docs/compatibility-0.18.md#0113--0180-alpha3-publication). Project deployment and live delivery remain separate checks.
