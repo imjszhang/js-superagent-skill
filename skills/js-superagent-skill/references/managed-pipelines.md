@@ -38,6 +38,7 @@
       "cwd": ".",
       "paths": [".automation-request.json", ".automation-result.json"],
       "timeoutMs": 1800000,
+      "holdSlot": true,
       "environment": "host",
       "allowHostExecution": true,
       "env": {
@@ -86,14 +87,22 @@
 }
 ```
 
-### 4. macOS 后台 QoS 与全链路超时预算
+### 4. 单机独占流水线与 `holdSlot: true`（`0.18.0-alpha.4+`）
+
+在隔离工作区模式（`workspace.mode` 为 `worktree` / `copy` / `auto`）下，Worker 调用 `js_superagent_job_wait` 默认会让出父执行槽位（`releaseSlot: true`），调度器随即可能拉起下一张工单。如果宿主命令（如 `build-atlas`）操作共享的外部输出目录、单机渲染器或宿主机互斥锁，多张工单同时进入命令阶段会立刻撞锁；仅靠宿主脚本轮询等锁也不安全，因为每张工单的 `profile.timeoutMs`（上限 `3600000` ms）在命令启动那一刻就已经开始计时。
+
+- 做法：在独占型 `kind: "command"` profile 上显式设置 `"holdSlot": true`，并配合 `scheduler.maxWorkers: 1`。`wait()` 在等待该命令期间（以及同一管理器中仍有未转为预览租约的 `holdSlot: true` 命令处于活跃状态时）会持续占用父槽位，后续工单保持 `queued` 状态排队且不提前消耗自身超时预算，同时保留 `worktree` 工作区隔离。
+- 边界：`holdSlot` 仅允许 `kind: "command"` 且必须为布尔值（`kind: "agent"` 会被拒绝；省略时保持原有让槽行为与 `profileDigest` 不变）。当 `maxWorkers > 1` 时，`holdSlot: true` 只保住调用方自己的槽位，不是跨 Worker 的命名互斥锁。
+- 宿主侧仍应保留自己的进程锁文件（如 `runner.lock`），用来防御人工在终端手动并发执行时的冲突。
+
+### 5. macOS 后台 QoS 与全链路超时预算
 
 `js-superagent service install` 生成的 macOS `launchd` 配置包含 `ProcessType=Background`，因此后台服务及其拉起的子进程默认处于后台 QoS；无头浏览器渲染、媒体编码或重编译等负载会显著慢于前台终端实测。
 
 - 同步核对三处超时预算，使其相互覆盖而不是提前掐断：宿主单阶段超时 < `profile.timeoutMs`（上限 `3600000` ms） ≤ `limits.backgroundTimeoutMs`（上限 `3600000` ms），且 Worker 执行器 `timeoutMs` 足够覆盖等待整条流水线完成。
 - 在宿主侧设置合理的单阶段硬超时、资源上限与进程清理，避免后台挂死长期占用执行槽位。
 
-### 5. `js-agent-runtime` 作为宿主内部适配层
+### 6. `js-agent-runtime` 作为宿主内部适配层
 
 如果流水线中有一两个需要语义归纳、结构规划等非编码大模型步骤，让确定性宿主脚本直接调用 `js-agent-runtime`（`plan` / `probe` / `run`）完成有界单步调用与 JSON Schema 校验，优于把整段上下文交给外层编码 Worker 自由发挥；外层 Worker 只负责接单交接与结果汇报。
 
