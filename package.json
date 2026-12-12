@@ -15,6 +15,6 @@
   },
   "devDependencies": {
     "js-longrun": "0.2.0-alpha.8",
-    "js-superagent": "0.18.0-alpha.4"
+    "js-superagent": "0.18.0-alpha.5"
   }
 }
