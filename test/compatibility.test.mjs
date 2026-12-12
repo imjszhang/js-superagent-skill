@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { runtimeCompatibility, assertKnowledgeSchema, hostFactsCompatibility } from '../skills/js-superagent-skill/scripts/compatibility.mjs';
+import { runtimeCompatibility, assertKnowledgeSchema, hostFactsCompatibility, isSupportedRuntimeVersion } from '../skills/js-superagent-skill/scripts/compatibility.mjs';
 
 test('host-facts compatibility distinguishes unobserved, unavailable and supported public observations', () => {
   assert.deepEqual(hostFactsCompatibility(), { status: 'not-observed', supported: null, requiredVersion: 1 });
@@ -44,10 +44,15 @@ test('knowledge compatibility pins package and schema together without granting 
   assert.equal(runtimeCompatibility('0.17.0-alpha.0').materials, 'check-public-capabilities');
   assert.throws(() => assertKnowledgeSchema('0.17.0-alpha.0', 18));
   assert.throws(() => assertKnowledgeSchema('0.17.0-alpha.1', 17));
-  for (const version of ['0.18.0-alpha.0', '0.18.0-alpha.1', '0.18.0-alpha.2', '0.18.0-alpha.3', '0.18.0-alpha.4']) {
+  for (const version of ['0.18.0-alpha.0', '0.18.0-alpha.1', '0.18.0-alpha.2', '0.18.0-alpha.3', '0.18.0-alpha.4', '0.18.0-alpha.5', '0.18.0-alpha.6', '0.18.0-rc.1', '0.18.0', '0.18.1']) {
+    assert.equal(isSupportedRuntimeVersion(version), true);
     for (const schema of [14, 15, 16, 17, 18]) assert.doesNotThrow(() => assertKnowledgeSchema(version, schema));
     assert.equal(runtimeCompatibility(version).materials, 'check-public-capabilities');
     assert.throws(() => assertKnowledgeSchema(version, 19));
   }
-  assert.throws(() => assertKnowledgeSchema('0.18.0-alpha.5', 18));
+  for (const rejected of ['0.19.0-alpha.0', '0.19.0', '0.18.0-0', '0.18.0-alpha..1', 'unknown']) {
+    assert.equal(isSupportedRuntimeVersion(rejected), false);
+    assert.equal(runtimeCompatibility(rejected).knowledge.supported, false);
+    assert.throws(() => assertKnowledgeSchema(rejected, 18));
+  }
 });

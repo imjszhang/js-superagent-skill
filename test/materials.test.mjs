@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { syncKnowledge, resolveRuntime } from '../skills/js-superagent-skill/scripts/knowledge.mjs';
+import { runtimeCompatibility } from '../skills/js-superagent-skill/scripts/compatibility.mjs';
 
 const example = JSON.parse(fs.readFileSync(new URL('../skills/js-superagent-skill/assets/project-materials.example.json', import.meta.url), 'utf8'));
 test('material deployment sample starts with one local read-only source and no preparation or apply grant', () => {
@@ -21,7 +22,7 @@ test('material deployment sample starts with one local read-only source and no p
 test('candidate package configures material grants publicly and preserves coordinator-only knowledge at schema 15', { skip: !process.env.JS_SUPERAGENT_CANDIDATE_PACKAGE }, async t => {
   const candidate = fs.realpathSync(process.env.JS_SUPERAGENT_CANDIDATE_PACKAGE);
   const manifest = JSON.parse(fs.readFileSync(path.join(candidate, 'package.json'), 'utf8'));
-  assert.ok(['0.15.0-alpha.0', '0.15.0-alpha.1', '0.15.0-alpha.2', '0.15.0-alpha.3', '0.15.0-alpha.4', '0.15.0-alpha.5', '0.15.0-alpha.6', '0.15.0-alpha.7', '0.15.0-alpha.10', '0.15.0-alpha.11', '0.15.0-alpha.12', '0.15.0-alpha.13', '0.15.0-alpha.14', '0.15.0-alpha.15', '0.15.0-alpha.16', '0.15.0-alpha.17', '0.15.0-alpha.18', '0.15.0-alpha.19', '0.15.0-alpha.20', '0.15.0-alpha.21', '0.15.0-alpha.22', '0.15.0-alpha.23', '0.16.0-alpha.0', '0.17.0-alpha.0', '0.18.0-alpha.0', '0.18.0-alpha.1', '0.18.0-alpha.2', '0.18.0-alpha.3', '0.18.0-alpha.4'].includes(manifest.version), 'Candidate matrix must exercise an exact supported material package layout');
+  assert.equal(runtimeCompatibility(manifest.version).materials, 'check-public-capabilities', 'Candidate matrix must exercise a supported material package layout');
   const sdk = await import(pathToFileURL(path.resolve(candidate, manifest.exports['.'].import)).href);
   const base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'skill-materials-'))), root = path.join(base, 'project');
   fs.mkdirSync(path.join(root, 'node_modules'), { recursive: true });
@@ -62,7 +63,7 @@ test('candidate package configures material grants publicly and preserves coordi
 test('installed material contract rejects selected grants in supported enforcement builds and preserves unselected ordinary tasks', { skip: !process.env.JS_SUPERAGENT_CANDIDATE_PACKAGE }, async t => {
   const candidate = fs.realpathSync(process.env.JS_SUPERAGENT_CANDIDATE_PACKAGE);
   const manifest = JSON.parse(fs.readFileSync(path.join(candidate, 'package.json'), 'utf8'));
-  assert.ok(['0.15.0-alpha.0', '0.15.0-alpha.1', '0.15.0-alpha.2', '0.15.0-alpha.3', '0.15.0-alpha.4', '0.15.0-alpha.5', '0.15.0-alpha.6', '0.15.0-alpha.7', '0.15.0-alpha.10', '0.15.0-alpha.11', '0.15.0-alpha.12', '0.15.0-alpha.13', '0.15.0-alpha.14', '0.15.0-alpha.15', '0.15.0-alpha.16', '0.15.0-alpha.17', '0.15.0-alpha.18', '0.15.0-alpha.19', '0.15.0-alpha.20', '0.15.0-alpha.21', '0.15.0-alpha.22', '0.15.0-alpha.23', '0.16.0-alpha.0', '0.17.0-alpha.0', '0.18.0-alpha.0', '0.18.0-alpha.1', '0.18.0-alpha.2', '0.18.0-alpha.3', '0.18.0-alpha.4'].includes(manifest.version));
+  assert.equal(runtimeCompatibility(manifest.version).materials, 'check-public-capabilities');
   const sdk = await import(pathToFileURL(path.resolve(candidate, manifest.exports['.'].import)).href);
   const base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'skill-material-denial-'))), root = path.join(base, 'project');
   fs.mkdirSync(root);
@@ -81,7 +82,8 @@ test('installed material contract rejects selected grants in supported enforceme
       const before = app.list().length;
       assert.throws(() => app.submit({ text: 'inspect selected source', materials: settings.defaults }), { code });
       assert.equal(app.list().length, before, 'An explicit denied grant creates no ticket');
-      if (['0.15.0-alpha.4', '0.15.0-alpha.5', '0.15.0-alpha.6', '0.15.0-alpha.7', '0.15.0-alpha.10', '0.15.0-alpha.11', '0.15.0-alpha.12', '0.15.0-alpha.13', '0.15.0-alpha.14', '0.15.0-alpha.15', '0.15.0-alpha.16', '0.15.0-alpha.17', '0.15.0-alpha.18', '0.15.0-alpha.19', '0.15.0-alpha.20', '0.15.0-alpha.21', '0.15.0-alpha.22', '0.15.0-alpha.23', '0.16.0-alpha.0', '0.17.0-alpha.0', '0.18.0-alpha.0', '0.18.0-alpha.1', '0.18.0-alpha.2', '0.18.0-alpha.3', '0.18.0-alpha.4'].includes(manifest.version)) {
+      const compat = runtimeCompatibility(manifest.version);
+      if (compat.knowledge.schemas.includes(16) || ['0.15.0-alpha.4', '0.15.0-alpha.5', '0.15.0-alpha.6', '0.15.0-alpha.7', '0.15.0-alpha.10', '0.15.0-alpha.11', '0.15.0-alpha.12', '0.15.0-alpha.13', '0.15.0-alpha.14', '0.15.0-alpha.15', '0.15.0-alpha.16', '0.15.0-alpha.17', '0.15.0-alpha.18', '0.15.0-alpha.19', '0.15.0-alpha.20', '0.15.0-alpha.21', '0.15.0-alpha.22', '0.15.0-alpha.23'].includes(manifest.version)) {
         assert.throws(() => app.submit({ text: 'inspect default source' }), { code });
         assert.equal(app.list().length, before, 'A denied default creates no replacement ordinary ticket');
       } else {

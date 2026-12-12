@@ -1,5 +1,12 @@
 # Skill 0.11 / SDK 0.18 compatibility and publication
 
+## 0.11.5 / 0.18.x forward compatibility (0.18.0-alpha.5 candidate)
+
+Skill `0.11.5` generalizes `0.18.x` compatibility (`>= 0.18.0-alpha.0` within `0.18.*`, schemas 14–18) via `isSupportedRuntimeVersion` and SemVer checks in `compatibility.mjs` and `components.mjs`, pairing with unchanged `js-longrun@0.2.0-alpha.8`. Minor/patch `0.19.x`, pre-`0.18.0-alpha.0`, malformed SemVer strings, and schema `19` remain rejected.
+
+- Local SDK candidate `js-superagent@0.18.0-alpha.5` replaces exact native CLI version locks with forward-compatible minimum-version floors + fail-closed protocol checks across Codex history (`>= 0.166.0-alpha.5.1`), Cursor CLI (`>= 2026.11.05-86047df`), and DSH (`>= 0.2.1-rc.5`, retaining immutable per-session `cordis.patch.yml` profile version bindings).
+- As of 2026-12-12, `0.18.0-alpha.5` and skill `0.11.5` are verified locally and not yet published to npm or GitHub Releases (`npm` `alpha` remains `0.18.0-alpha.4`, `latest` remains `0.18.0-alpha.3`). Therefore `package.json` `devDependencies` and CI workflow checks remain pinned to published `0.18.0-alpha.4` until `0.18.0-alpha.5` is published.
+
 ## 0.11.4 / 0.18.0-alpha.4 publication
 
 Skill [v0.11.4](https://github.com/imjszhang/js-superagent-skill/releases/tag/v0.11.4) targets exact `js-superagent@0.18.0-alpha.4` (published to npm `alpha` on 2026-12-08 Asia/Shanghai while `latest` remained `0.18.0-alpha.3`), retaining schema 18 and pairing with unchanged `js-longrun@0.2.0-alpha.8`. The SDK release source is [`cf1f70761ed1ba072bf4364fef6478d3a08b1cdb`](https://github.com/imjszhang/js-superagent/commit/cf1f70761ed1ba072bf4364fef6478d3a08b1cdb) (`v0.18.0-alpha.4`), verified via [Verify release candidate #47993493078](https://github.com/imjszhang/js-superagent/actions/runs/47993493078) and published via OIDC [Publish npm #47993494784](https://github.com/imjszhang/js-superagent/actions/runs/47993494784).

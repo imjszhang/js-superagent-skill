@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.5 — 2026-12-12
+
+- Accept the `js-superagent` `0.18.x` line (`>= 0.18.0-alpha.0`, schemas 14–18) via `isSupportedRuntimeVersion` and SemVer matching in `compatibility.mjs` and `components.mjs`, while still rejecting `0.19.x`, pre-`0.18.0-alpha.0` builds, malformed SemVer strings, and schema `19`.
+- Document `js-superagent@0.18.0-alpha.5` driver forward compatibility (Codex history `>= 0.166.0-alpha.5.1`, Cursor CalVer `>= 2026.11.05-86047df`, DSH SemVer `>= 0.2.1-rc.5` with immutable per-session `cordis.patch.yml` bindings) in `skills/js-superagent-skill/references/operations.md`, `skills/js-superagent-skill/references/setup.md`, and `docs/compatibility-0.18.md`.
+- Keep `devDependencies` and GitHub Actions pinned to published `js-superagent@0.18.0-alpha.4` until `0.18.0-alpha.5` is published to npm; local candidate `0.18.0-alpha.5` is verified separately alongside `js-longrun@0.2.0-alpha.8`.
+
 ## 0.11.4 — 2026-12-08
 
 - Add exact `js-superagent@0.18.0-alpha.4` compatibility with unchanged schema 18 and `js-longrun@0.2.0-alpha.8`; the SDK adds optional `holdSlot?: boolean` on `kind: 'command'` profiles to retain the parent slot while waiting without changing `profileDigest` when omitted.
