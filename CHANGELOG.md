@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.6 — 2026-12-13
+
+- Break the drifted-binding upgrade deadlock cleanly and fail-closed: allow ONLY `service stop` and `service uninstall` (in `components.mjs exec`, `project-agent.mjs`, `longrun-service.mjs`, and opt-in `{ allowDriftedTeardown: true }` for host wrappers) to execute against an in-place drifted bound package when its canonical `packageRoot`, package name, manifest, and entrypoint remain valid; keep `service install/start/restart`, `run`, `serve`, `watch`, `tick`, `knowledge sync`, and `bind --replace` (while services remain registered) strictly fail-closed.
+- Add managed generic `js-longrun` wrapper `skills/js-superagent-skill/scripts/longrun-service.mjs` enforcing `components.mjs` bindings, default `~/.js-superagent-skill` binding home, pinned `--entrypoint`/`--entry-args`/`--node`, and **in-process** `js-longrun/cli` `runCli(...)` execution (same PID as launchd, never spawning a child process).
+- Fix `existing-service-local` false positive in `components.mjs` so projects with a global/non-local `js-longrun` service registration and no project-local `node_modules/js-*` packages are not misclassified as local-only, while genuine legacy local-package deployments remain strictly protected.
+- Explicitly list `js-superagent` `0.18.0-alpha.6` and `0.18.0-alpha.7` in `compatibility.mjs` alongside `0.18.x` forward compatibility; align docs, `devDependencies`, and CI with published `js-superagent@0.18.0-alpha.7` (`alpha` tag; fresh `init` lands directly at schema 18; `latest` remains `0.18.0-alpha.5`) and `js-longrun@0.2.0-alpha.9` (`alpha` tag; macOS symlinked `--runtime-home` fix, `entryArgs` in `service status`, minimal deduplicated launchd `PATH`; `latest` remains `0.2.0-alpha.8`).
+
 ## 0.11.5 — 2026-12-12
 
 - Accept the `js-superagent` `0.18.x` line (`>= 0.18.0-alpha.0`, schemas 14–18) via `isSupportedRuntimeVersion` and SemVer matching in `compatibility.mjs` and `components.mjs`, while still rejecting `0.19.x`, pre-`0.18.0-alpha.0` builds, malformed SemVer strings, and schema `19`.

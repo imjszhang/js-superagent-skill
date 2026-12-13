@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {inspectComponents,resolveComponent,importComponent,bindComponents,componentBindingPath} from '../skills/js-superagent-skill/scripts/components.mjs';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {inspectComponents,resolveComponent,importComponent,bindComponents,componentBindingPath,isServiceTeardownArgs,main as componentsMain} from '../skills/js-superagent-skill/scripts/components.mjs';
 function fixture(t) {
   const base=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'skill components ')));
   const project=path.join(base,'project'),global=path.join(base,'prefix/lib/node_modules');
@@ -151,4 +153,177 @@ test('component discovery and persisted binding are independent of hostname chan
       assert.deepEqual(fs.readFileSync(componentBindingPath(f.project,f.options)),before);
     }
   } finally {os.hostname=original;}
+});
+
+test('isServiceTeardownArgs allows only explicit service stop/uninstall commands', () => {
+  assert.equal(isServiceTeardownArgs('js-superagent', ['service', 'stop']), true);
+  assert.equal(isServiceTeardownArgs('js-superagent', ['service', 'uninstall']), true);
+  assert.equal(isServiceTeardownArgs('js-longrun', ['service', 'stop']), true);
+  assert.equal(isServiceTeardownArgs('js-longrun', ['service', 'uninstall']), true);
+  assert.equal(isServiceTeardownArgs('js-longrun', ['service', 'stop', '--runtime-home', '/tmp/rt']), true);
+  assert.equal(isServiceTeardownArgs('js-longrun', ['--runtime-home', '/tmp/rt', 'service', 'uninstall']), true);
+  for (const [name, args] of [
+    ['js-superagent', ['service', 'start']],
+    ['js-superagent', ['service', 'install']],
+    ['js-superagent', ['service', 'restart']],
+    ['js-superagent', ['run']],
+    ['js-superagent', ['serve']],
+    ['js-superagent', ['knowledge', 'sync']],
+    ['js-superagent', ['service', 'stop', '--extra']],
+    ['js-longrun', ['service', 'start']],
+    ['js-longrun', ['service', 'install']],
+    ['js-longrun', ['service', 'restart']],
+    ['js-longrun', ['watch']],
+    ['js-longrun', ['tick']],
+    ['js-longrun', ['service', 'stop', '--entrypoint', '/tmp/x']],
+    ['js-longrun', ['service', 'stop', '--runtime-home']],
+    ['js-longrun', ['service', 'stop', 'extra']],
+    ['js-agent-runtime', ['service', 'stop']],
+  ]) {
+    assert.equal(isServiceTeardownArgs(name, args), false, `Expected false for ${name} ${JSON.stringify(args)}`);
+  }
+});
+
+test('drifted global package allows controlled service stop/uninstall while keeping normal operations and rebind fail-closed', async t => {
+  const f = fixture(t);
+  const logFile = path.join(f.base, 'invocations.jsonl');
+  const superagentHome = path.join(f.base, 'superagent-home');
+  const longrunHome = path.join(f.base, 'longrun-home');
+  const saServiceFile = path.join(superagentHome, 'projects', 'syn', 'service', 'manifest.json');
+  const lrServiceFile = path.join(longrunHome, 'projects', 'syn', 'service.json');
+  const makeCli = (componentName, manifestFile) => `
+    import fs from 'node:fs';
+    const args = process.argv.slice(2);
+    fs.appendFileSync(${JSON.stringify(logFile)}, JSON.stringify({ component: ${JSON.stringify(componentName)}, args }) + '\\n');
+    if (args.includes('uninstall') && fs.existsSync(${JSON.stringify(manifestFile)})) fs.unlinkSync(${JSON.stringify(manifestFile)});
+  `;
+  const saRoot = pkg(f.global, 'js-superagent', '0.18.0-alpha.5');
+  fs.writeFileSync(path.join(saRoot, 'index.mjs'), `
+    export const projectStateDirectory = () => ${JSON.stringify(path.join(superagentHome, 'projects', 'syn'))};
+    export const createProjectAgent = () => ({});
+  `);
+  fs.writeFileSync(path.join(saRoot, 'cli.mjs'), makeCli('js-superagent', saServiceFile));
+  const lrRoot = pkg(f.global, 'js-longrun', '0.2.0-alpha.8', { peerDependencies: { 'js-superagent': '^0.18.0-alpha.0' } });
+  fs.writeFileSync(path.join(lrRoot, 'cli.mjs'), makeCli('js-longrun', lrServiceFile));
+
+  const oldEnv = {};
+  for (const [k, v] of Object.entries({
+    JS_SUPERAGENT_SKILL_HOME: f.options.bindingHome,
+    JS_SUPERAGENT_HOME: superagentHome,
+    JS_LONGRUN_HOME: longrunHome,
+  })) { oldEnv[k] = process.env[k]; process.env[k] = v; }
+  t.after(() => {
+    for (const [k, v] of Object.entries(oldEnv)) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
+  });
+
+  bindComponents(f.project, { ...f.options, source: 'global' });
+  fs.mkdirSync(path.dirname(saServiceFile), { recursive: true });
+  fs.writeFileSync(saServiceFile, JSON.stringify({ projectRoot: f.project, cliPath: path.join(saRoot, 'cli.mjs') }));
+  fs.mkdirSync(path.dirname(lrServiceFile), { recursive: true });
+  fs.writeFileSync(lrServiceFile, JSON.stringify({ projectRoot: f.project, entrypoint: path.join(lrRoot, 'cli.mjs') }));
+
+  // Simulate in-place global upgrade drift on both packages.
+  for (const [root, ver] of [[saRoot, '0.18.0-alpha.7'], [lrRoot, '0.2.0-alpha.9']]) {
+    const file = path.join(root, 'package.json');
+    const manifest = JSON.parse(fs.readFileSync(file, 'utf8'));
+    manifest.version = ver;
+    fs.writeFileSync(file, JSON.stringify(manifest));
+  }
+
+  // Default resolution, non-teardown exec, and bind --replace must all remain strictly fail-closed.
+  assert.throws(() => resolveComponent(f.project, 'js-superagent', f.options), /Bound component changed/);
+  await assert.rejects(importComponent(f.project, 'js-longrun', f.options), /Bound component changed/);
+  assert.throws(() => bindComponents(f.project, { ...f.options, source: 'global', replace: true }), /Stop and uninstall/);
+  for (const bad of [
+    ['exec', 'js-superagent', 'service', 'start'],
+    ['exec', 'js-superagent', 'service', 'restart'],
+    ['exec', 'js-superagent', 'run'],
+    ['exec', 'js-longrun', 'service', 'start'],
+    ['exec', 'js-longrun', 'service', 'restart'],
+    ['exec', 'js-longrun', 'watch'],
+    ['exec', 'js-longrun', 'tick'],
+  ]) {
+    await assert.rejects(componentsMain(['--project', f.project, ...bad]), /Bound component changed/);
+  }
+  const { main: projectAgentMain } = await import('../skills/js-superagent-skill/scripts/project-agent.mjs');
+  for (const bad of [['service', 'start'], ['service', 'restart'], ['run'], ['knowledge', 'sync']]) {
+    await assert.rejects(projectAgentMain(['--project', f.project, ...bad]), /Bound component changed/);
+  }
+
+  // Arbitrary path substitution (packageRoot moved/symlinked) must STILL fail closed even with allowDriftedTeardown.
+  const swappedDir = path.join(f.base, 'swapped-sa');
+  fs.renameSync(saRoot, swappedDir);
+  fs.symlinkSync(swappedDir, saRoot);
+  assert.throws(() => resolveComponent(f.project, 'js-superagent', { ...f.options, allowDriftedTeardown: true }), /Bound component changed/);
+  fs.unlinkSync(saRoot);
+  fs.renameSync(swappedDir, saRoot);
+
+  // Controlled teardown succeeds for service stop and service uninstall via both project-agent.mjs and components.mjs exec.
+  const projectAgentPath = fileURLToPath(new URL('../skills/js-superagent-skill/scripts/project-agent.mjs', import.meta.url));
+  for (const action of ['stop', 'uninstall']) {
+    const res = spawnSync(process.execPath, [projectAgentPath, '--project', f.project, 'service', action], {
+      encoding: 'utf8', env: { ...process.env }, shell: false,
+    });
+    assert.equal(res.status, 0, res.stderr);
+  }
+  assert.equal(fs.existsSync(saServiceFile), false);
+  fs.writeFileSync(saServiceFile, JSON.stringify({ projectRoot: f.project, cliPath: path.join(saRoot, 'cli.mjs') }));
+  await componentsMain(['--project', f.project, 'exec', 'js-superagent', 'service', 'stop']);
+  await componentsMain(['--project', f.project, 'exec', 'js-superagent', 'service', 'uninstall']);
+  await componentsMain(['--project', f.project, 'exec', 'js-longrun', 'service', 'stop']);
+  await componentsMain(['--project', f.project, 'exec', 'js-longrun', 'service', 'uninstall']);
+  const invocations = fs.readFileSync(logFile, 'utf8').trim().split('\n').map(line => JSON.parse(line));
+  assert.equal(invocations.length, 6);
+  assert.equal(fs.existsSync(saServiceFile), false);
+  assert.equal(fs.existsSync(lrServiceFile), false);
+
+  // After uninstalling services, bind --replace succeeds with the upgraded global packages.
+  const rebound = bindComponents(f.project, { ...f.options, source: 'global', replace: true });
+  assert.equal(rebound.components['js-superagent'].version, '0.18.0-alpha.7');
+  assert.equal(rebound.components['js-longrun'].version, '0.2.0-alpha.9');
+  assert.equal(resolveComponent(f.project, 'js-superagent', f.options).version, '0.18.0-alpha.7');
+});
+
+test('global or non-local longrun service registration without project-local js-* packages is not misclassified as existing-service-local', t => {
+  const f = fixture(t);
+  const saGlobal = pkg(f.global, 'js-superagent', '0.18.0-alpha.7');
+  const lrGlobal = pkg(f.global, 'js-longrun', '0.2.0-alpha.9', { peerDependencies: { 'js-superagent': '^0.18.0-alpha.0' } });
+  const longrunHome = path.join(f.base, 'longrun-home');
+  const serviceFile = path.join(longrunHome, 'projects', 'syn', 'service.json');
+  fs.mkdirSync(path.dirname(serviceFile), { recursive: true });
+  fs.writeFileSync(serviceFile, JSON.stringify({
+    projectRoot: f.project,
+    entrypoint: path.join(lrGlobal, 'cli.mjs'),
+    intent: 'running',
+  }));
+  const old = process.env.JS_LONGRUN_HOME;
+  process.env.JS_LONGRUN_HOME = longrunHome;
+  t.after(() => { if (old === undefined) delete process.env.JS_LONGRUN_HOME; else process.env.JS_LONGRUN_HOME = old; });
+
+  // No node_modules/js-* in project -> must NOT be classified as existing-service-local.
+  const inspectedAuto = inspectComponents(f.project, { ...f.options, source: 'auto' });
+  assert.equal(inspectedAuto.selection, 'auto');
+  assert.equal(inspectedAuto.components['js-superagent'].packageRoot, saGlobal);
+  assert.equal(inspectedAuto.components['js-longrun'].packageRoot, lrGlobal);
+  const inspectedGlobal = inspectComponents(f.project, { ...f.options, source: 'global' });
+  assert.equal(inspectedGlobal.selection, 'global');
+  assert.equal(inspectedGlobal.components['js-longrun'].packageRoot, lrGlobal);
+  // Binding still requires uninstalling existing service registration first.
+  assert.throws(() => bindComponents(f.project, { ...f.options, source: 'global' }), /uninstall/);
+
+  // Even when project-local node_modules/js-superagent exists, an explicitly global-entrypoint service is not local-only.
+  const localSa = pkg(path.join(f.project, 'node_modules'), 'js-superagent', '0.18.0-alpha.5');
+  assert.equal(inspectComponents(f.project, { ...f.options, source: 'auto' }).selection, 'auto');
+  assert.equal(inspectComponents(f.project, { ...f.options, source: 'auto' }).components['js-superagent'].packageRoot, saGlobal);
+
+  // Genuine legacy local service (non-global entrypoint + project-local js-* package) remains protected as existing-service-local.
+  fs.writeFileSync(serviceFile, JSON.stringify({
+    projectRoot: f.project,
+    entrypoint: path.join(f.project, 'adapters/longrun.mjs'),
+    intent: 'running',
+  }));
+  const legacy = inspectComponents(f.project, { ...f.options, source: 'auto' });
+  assert.equal(legacy.selection, 'existing-service-local');
+  assert.equal(legacy.components['js-superagent'].packageRoot, localSa);
+  assert.throws(() => inspectComponents(f.project, { ...f.options, source: 'global' }), /uninstall/);
 });
