@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.7 — 2026-12-17
+
+- Add same-major Node.js backward/forward compatibility in `skills/js-superagent-skill/scripts/components.mjs`: when the active runtime shares the bound Node major version (for example across Homebrew `node@24` patch/minor upgrades) and satisfies every bound component's `engines.node` range, `verifyBinding()` and `inspectComponents()` transparently run with the live `process.execPath`, handle deleted Cellar `nodeExecutable` paths without raw `ENOENT`, and report `nodeDrifted: true`, `boundNodeExecutable`, and `boundNodeVersion` for diagnostics.
+- Extend `{ allowDriftedTeardown: true }` in `components.mjs` (`service stop` / `service uninstall`) to fall back to the live `process.execPath` even on cross-major Node drift, missing bound Node binaries, or `engines.node` mismatches so controlled service teardown and rebinding never deadlock.
+- Document same-major Node compatibility, drifted-Node teardown, and preferring stable Node symlink paths over ephemeral versioned Cellar paths in managed `jobs:settings` profiles (`references/setup.md`, `references/operations.md`, and `references/managed-pipelines.md`).
+
 ## 0.11.6 — 2026-12-13
 
 - Break the drifted-binding upgrade deadlock cleanly and fail-closed: allow ONLY `service stop` and `service uninstall` (in `components.mjs exec`, `project-agent.mjs`, `longrun-service.mjs`, and opt-in `{ allowDriftedTeardown: true }` for host wrappers) to execute against an in-place drifted bound package when its canonical `packageRoot`, package name, manifest, and entrypoint remain valid; keep `service install/start/restart`, `run`, `serve`, `watch`, `tick`, `knowledge sync`, and `bind --replace` (while services remain registered) strictly fail-closed.

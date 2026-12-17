@@ -327,3 +327,50 @@ test('global or non-local longrun service registration without project-local js-
   assert.equal(legacy.components['js-superagent'].packageRoot, localSa);
   assert.throws(() => inspectComponents(f.project, { ...f.options, source: 'global' }), /uninstall/);
 });
+
+test('same-major Node drift and deleted Cellar binary remain backward compatible, while engine mismatch and cross-major drift require rebind or controlled teardown', async t => {
+  const f = fixture(t);
+  const currentMajor = Number(process.versions.node.split('.')[0]);
+  const liveNode = fs.realpathSync(process.execPath);
+  const saRoot = pkg(f.global, 'js-superagent', '0.18.0-alpha.7', { engines: { node: `>=${currentMajor}.0.0` } });
+  pkg(f.global, 'js-longrun', '0.2.0-alpha.9', { peerDependencies: { 'js-superagent': '^0.18.0-alpha.0' }, engines: { node: `>=${currentMajor}.0.0` } });
+  bindComponents(f.project, { ...f.options, source: 'global' });
+
+  const file = componentBindingPath(f.project, f.options);
+  const missingOldNode = path.join(f.base, `Cellar/node@${currentMajor}/${currentMajor}.0.0/bin/node`);
+  const driftedSameMajor = JSON.parse(fs.readFileSync(file, 'utf8'));
+  driftedSameMajor.nodeExecutable = missingOldNode;
+  driftedSameMajor.nodeVersion = `${currentMajor}.0.0`;
+  fs.writeFileSync(file, JSON.stringify(driftedSameMajor));
+
+  // 1. Same-major compatible drift (including deleted Cellar path) succeeds transparently using live Node.
+  const inspected = inspectComponents(f.project, f.options);
+  assert.equal(inspected.nodeExecutable, liveNode);
+  assert.equal(inspected.nodeVersion, process.versions.node);
+  assert.equal(inspected.nodeDrifted, true);
+  assert.equal(inspected.boundNodeExecutable, missingOldNode);
+  assert.equal(inspected.boundNodeVersion, `${currentMajor}.0.0`);
+  const resolved = resolveComponent(f.project, 'js-superagent', f.options);
+  assert.equal(resolved.nodeExecutable, liveNode);
+  assert.equal(resolved.nodeVersion, process.versions.node);
+  assert.equal((await importComponent(f.project, 'js-superagent', f.options)).location, saRoot);
+
+  // 2. Same-major runtime that fails a bound component's engines.node rejects normal resolution, but allows controlled teardown.
+  const impossibleEngine = JSON.parse(fs.readFileSync(file, 'utf8'));
+  impossibleEngine.components['js-superagent'].engines = { node: '>=99.0.0' };
+  fs.writeFileSync(file, JSON.stringify(impossibleEngine));
+  assert.throws(() => resolveComponent(f.project, 'js-superagent', f.options), /Bound Node changed/);
+  const teardownSameMajor = resolveComponent(f.project, 'js-superagent', { ...f.options, allowDriftedTeardown: true });
+  assert.equal(teardownSameMajor.nodeExecutable, liveNode);
+
+  // 3. Cross-major drift with deleted bound binary rejects normal resolution, while controlled teardown falls back to live Node.
+  const crossMajor = JSON.parse(fs.readFileSync(file, 'utf8'));
+  crossMajor.components['js-superagent'].engines = { node: `>=${currentMajor}.0.0` };
+  crossMajor.nodeVersion = '0.0.0';
+  crossMajor.nodeExecutable = path.join(f.base, 'deleted-major-node');
+  fs.writeFileSync(file, JSON.stringify(crossMajor));
+  assert.throws(() => resolveComponent(f.project, 'js-superagent', f.options), /Bound Node changed/);
+  const teardownCrossMajor = resolveComponent(f.project, 'js-superagent', { ...f.options, allowDriftedTeardown: true });
+  assert.equal(teardownCrossMajor.nodeExecutable, liveNode);
+  assert.equal(teardownCrossMajor.nodeVersion, process.versions.node);
+});

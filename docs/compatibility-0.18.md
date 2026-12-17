@@ -1,5 +1,13 @@
 # Skill 0.11 / SDK 0.18 compatibility and publication
 
+## 0.11.7 — Node.js same-major backward compatibility & drifted-Node teardown
+
+Skill `v0.11.7` adds same-major Node.js backward/forward compatibility and drifted-Node controlled teardown to `skills/js-superagent-skill/scripts/components.mjs`, keeping `js-superagent@0.18.x` (schemas 14–18) and `js-longrun@0.2.0-alpha.9` compatibility unchanged:
+
+- `verifyBinding()` and `inspectComponents()` now accept patch/minor Node.js differences within the same major version (for instance across Homebrew `node@24` upgrades that remove old Cellar directories) whenever every bound component's `engines.node` constraint is satisfied by the active Node runtime, returning `process.execPath`'s realpath plus `nodeDrifted: true`, `boundNodeExecutable`, and `boundNodeVersion` diagnostics instead of failing with `Bound Node changed` or `ENOENT`.
+- `allowDriftedTeardown: true` (`service stop` / `service uninstall`) now safely skips `engines.node` checks and falls back to the live `process.execPath` even on cross-major Node drift or missing bound Node executables, preventing teardown/rebind deadlocks while keeping normal execution (`run`, `serve`, `watch`, `tick`, `service install/start/restart`, `knowledge sync`) strictly fail-closed on incompatible Node drift.
+- Managed-pipeline and setup/operations docs recommend stable Node symlinks (such as `/opt/homebrew/opt/node@24/bin/node`) over ephemeral versioned Cellar paths in `jobs:settings`.
+
 ## 0.11.6 / 0.18.0-alpha.7 + js-longrun 0.2.0-alpha.9 publication
 
 Skill [v0.11.6](https://github.com/imjszhang/js-superagent-skill/releases/tag/v0.11.6) aligns with published `js-superagent@0.18.0-alpha.7` (npm `alpha` tag; `latest` remains `0.18.0-alpha.5`) and `js-longrun@0.2.0-alpha.9` (npm `alpha` tag; `latest` remains `0.2.0-alpha.8`), adding explicit `0.18.0-alpha.6` and `0.18.0-alpha.7` entries to `compatibility.mjs` alongside `0.18.x` forward compatibility (schemas 14–18).
