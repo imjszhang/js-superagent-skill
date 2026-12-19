@@ -22,7 +22,9 @@ A Project Agent for ongoing work.
 
 `js-superagent-skill` 帮你把这样的 Agent 接入自己的项目。你通过 Codex、Claude Code 等工具使用这个 Skill，由 Coding Agent 完成环境接入、任务设计、部署和检查；接入后的长期工作由项目后台运行。
 
-当前版本 **0.11.7**（2026-12-17）在 `0.11.6` 基础上为 `components.mjs` 增加**同主版本 Node.js 向后兼容**与**已删除旧 Cellar 路径的安全回落**：当系统升级同主版本 Node（如 Homebrew `node@24` 小版本升级并清理旧 Cellar 目录）且满足所有已绑定组件的 `engines.node` 时自动使用当前 Node 路径运行；跨主版本或 `engines` 不匹配时仍严格拒绝启动，但允许受控 `service stop`/`uninstall` 停服卸载后重新绑定。详见[兼容与发布记录](docs/compatibility-0.18.md#0117--nodejs-same-major-backward-compatibility--drifted-node-teardown)。
+当前版本 **0.11.8** 为登记到 JS Mesh 的项目固定后台解释器。受管绑定和重绑都要求使用 Mesh Node，项目服务入口会核对运行环境。配套原生服务保护见 `js-superagent@0.18.0-alpha.11` 和 `js-longrun@0.2.0-alpha.10`。独立项目仍支持同主版本兼容，受管环境漂移时保留停止与卸载能力。
+
+此前版本 **0.11.7**（2026-12-17）在 `0.11.6` 基础上为 `components.mjs` 增加**同主版本 Node.js 向后兼容**与**已删除旧 Cellar 路径的安全回落**：当系统升级同主版本 Node（如 Homebrew `node@24` 小版本升级并清理旧 Cellar 目录）且满足所有已绑定组件的 `engines.node` 时自动使用当前 Node 路径运行；跨主版本或 `engines` 不匹配时仍严格拒绝启动，但允许受控 `service stop`/`uninstall` 停服卸载后重新绑定。详见[兼容与发布记录](docs/compatibility-0.18.md#0117--nodejs-same-major-backward-compatibility--drifted-node-teardown)。
 
 此前版本 **0.11.6**（2026-12-13）对齐已发布的 `js-superagent@0.18.0-alpha.7`（`alpha` 标签；新库 `init` 直接落在 schema 18，无需再跑 `upgrade`；`latest` 仍为 `0.18.0-alpha.5`）与 `js-longrun@0.2.0-alpha.9`（`alpha` 标签；修复 macOS 符号链接 `--runtime-home` 规范化、暴露 `entryArgs` 并精简 launchd `PATH`；`latest` 仍为 `0.2.0-alpha.8`），新增通用受管包装入口 `scripts/longrun-service.mjs`（同进程执行、保持 launchd PID 与 owner PID 一致），打通全局包原地升级后的受控 `service stop`/`uninstall` 恢复路径，并修复无项目本地 `node_modules/js-*` 时误判 `existing-service-local` 的问题，详见[兼容与发布记录](docs/compatibility-0.18.md#0116--0180-alpha7--js-longrun-020-alpha9-publication)。
 
@@ -202,7 +204,7 @@ Project Agent 是这些组件在你的项目中的组合。**项目保存业务�
 - **持续工作有规则。** 任务按配置和授权运行，不会自动替项目决定所有新目标。暂停后续运行与取消正在执行的工作是不同操作。
 - **人的决定会被保留。** “稍后”项可显式重审；系统不会替你作出审核决定，也不会因此自动对外发布。
 - **完成还要核对。** 审核提交后，任务继续执行；结果经过检查才写入项目。状态变化触发及时收集，定时检查作兜底。
-- **仍需按项目验收。** [技能此前已发布版本为 v0.11.6](https://github.com/imjszhang/js-superagent-skill/releases/tag/v0.11.6)，当前 `0.11.7` 兼容并验证了 `js-superagent@0.18.0-alpha.7`（及 `0.18.x`）与 `js-longrun@0.2.0-alpha.9`。项目部署仍需分别核验；安装技能不会自动升级已有组件，也不证明账号、工具和业务流程已经接通。
+- **仍需按项目验收。** [技能此前已发布版本为 v0.11.6](https://github.com/imjszhang/js-superagent-skill/releases/tag/v0.11.6)，此前 `0.11.7` 兼容并验证了 `js-superagent@0.18.0-alpha.7`（及 `0.18.x`）与 `js-longrun@0.2.0-alpha.9`。项目部署仍需分别核验；安装技能不会自动升级已有组件，也不证明账号、工具和业务流程已经接通。
 
 ## 文档与参与
 

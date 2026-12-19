@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.8 — 2026-12-19
+
+- Respect the private JS Mesh interpreter pin when binding components and installing managed services. Reject an external Node rebind even on the same major version.
+- Route managed Longrun entry points through the bound Node. Preserve safe stop and uninstall when the selected interpreter drifts. Standalone projects retain their existing compatibility rules.
+
 ## 0.11.7 — 2026-12-17
 
 - Add same-major Node.js backward/forward compatibility in `skills/js-superagent-skill/scripts/components.mjs`: when the active runtime shares the bound Node major version (for example across Homebrew `node@24` patch/minor upgrades) and satisfies every bound component's `engines.node` range, `verifyBinding()` and `inspectComponents()` transparently run with the live `process.execPath`, handle deleted Cellar `nodeExecutable` paths without raw `ENOENT`, and report `nodeDrifted: true`, `boundNodeExecutable`, and `boundNodeVersion` for diagnostics.
